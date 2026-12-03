@@ -26,7 +26,7 @@ Repolardan ölçüldü: `agent-registry` 356 (+6 atlanan), `agent-registry-sdk` 
 
 ## İçerik
 
-1. Kapak · 2. Problem · 3. İki düzlem, dört parça · 4. Üç sözleşme · 5. Yedi kapı
+1. Kapak · 2. Problem · 3. İki düzlem, dört parça · 4. Üç sözleşme · 5. Sekiz kapı
 · 6. Çalışma zamanında tek kapı · 7. MCP'de adı değil şemayı onayla · 8. Kanıt
 · 9. Bölge failover ve drain · 10. Üretimden öğrenme · 11. İstemci sözleşmesi ayrı paket
 · 12. Bugünkü tablo · 13. Dürüst sınırlar · 14. Kapanış

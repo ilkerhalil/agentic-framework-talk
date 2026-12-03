@@ -201,7 +201,7 @@ def build() -> Path:
           size=15, color=INK, spacing=1.3)
 
     # 05 — kapılar
-    slide = new_slide(prs, "Yedi kapı ve değişmez geçmiş",
+    slide = new_slide(prs, "Sekiz kapı ve değişmez geçmiş",
                       "Sunucu, terfi anında kapıyı yeniden koşar; audit satırı silinemez.", number=5)
     _text(slide, 0.9, 2.2, 11.5, 0.5,
           "draft  →  validated  →  active  →  deprecated  →  retired          (+ blocked)",
@@ -212,9 +212,12 @@ def build() -> Path:
         "Audit tablosunda UPDATE/DELETE trigger'la reddedilir; değişiklik Git'ten gelir.",
     ], top=2.95, size=17, gap=0.66)
     code(slide, [
-        "$ agent-registry gate --tenant denizbank --agent claim-triage --version 2.3.1",
-        "gate: 7/7 passed · manifest sha256:a654e1dd9af3…",
-    ], top=5.35, width=11.5, size=13)
+        "$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \\",
+        "      --eval-result examples/claim-triage.eval.json",
+        "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · evalkit-1.3.0",
+        "[PASS] eval           0.947 ≥ 0.920",
+        "RESULT: PASS            (kanıt yoksa: RESULT: FAIL — “no eval result supplied”)",
+    ], top=4.82, width=11.5, size=11.5)
 
     # 06 — tek kapı
     slide = new_slide(prs, "Çalışma zamanında tek kapı",

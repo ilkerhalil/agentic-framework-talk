@@ -123,7 +123,7 @@ def diagram_planes(out: Path) -> None:
     d.text((78, 204), "agent-registry", font=font(14), fill=MUTED)
 
     box(d, (86, 244, 762, 344), "Manifest + sürüm durumu", "draft · validated · active · retired")
-    box(d, (86, 366, 762, 466), "Kapılar", "7 kontrol; promote kapıyı yeniden koşar")
+    box(d, (86, 366, 762, 466), "Kapılar", "8 kontrol; promote kapıyı yeniden koşar")
     box(d, (86, 488, 762, 588), "Kataloglar", "model fiyatı · araç şeması · ekip kapsamı")
     box(d, (86, 610, 762, 732), "Denetim defteri (append-only)",
         "imzalı Merkle kökü · dahil etme + tutarlılık kanıtı", sub_size=13)
