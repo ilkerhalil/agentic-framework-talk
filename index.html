@@ -50,7 +50,7 @@
   <div class="meta" id="meta">İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil</div>
 
   <div class="frame">
-    <iframe id="deck" src="out/agentic-governance-tr.pdf" title="Deck (PDF)"></iframe>
+    <iframe id="deck" src="out/agentic-governance-tr.pdf#view=FitH&toolbar=0&navpanes=0" title="Deck (PDF)"></iframe>
   </div>
 
   <div class="row">
@@ -101,7 +101,8 @@
     document.getElementById("pptx").textContent = c.pptx;
     document.getElementById("pdf").href = "out/agentic-governance-" + lang + ".pdf";
     document.getElementById("pptx").href = "out/agentic-governance-" + lang + ".pptx";
-    document.getElementById("deck").src = "out/agentic-governance-" + lang + ".pdf";
+    document.getElementById("deck").src =
+      "out/agentic-governance-" + lang + ".pdf#view=FitH&toolbar=0&navpanes=0";
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
