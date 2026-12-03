@@ -3,120 +3,530 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A registry for your agents — deck / Ajanlar için bir kayıt defteri — sunum</title>
-<style>
-  :root { --ink:#0B1F1C; --mint:#90E0D0; --muted:#7E9A94; --paper:#0E2622; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--ink); color:#fff;
-         font-family:"DejaVu Sans", system-ui, -apple-system, sans-serif; }
-  main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 64px; }
-  header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
-  .kicker { color:var(--mint); letter-spacing:.16em; font-size:12px; font-weight:700; }
-  h1 { font-size: clamp(26px, 4.6vw, 42px); line-height:1.12; margin:.4em 0 .3em; max-width: 15em; }
-  p.sub { color:var(--mint); font-size: clamp(15px, 2.2vw, 18px); margin:0 0 18px; }
-  .meta { color:var(--muted); font-size:13px; margin-bottom:24px; }
-  .lang { display:flex; gap:6px; flex:0 0 auto; padding-top:6px; }
-  .lang button {
-    font: inherit; font-size:13px; font-weight:700; letter-spacing:.06em;
-    padding:7px 14px; border-radius:999px; cursor:pointer;
-    background:transparent; color:var(--muted); border:1px solid #26504a;
-  }
-  .lang button[aria-pressed="true"] { background:var(--mint); color:var(--ink); border-color:var(--mint); }
-  .frame { background:var(--paper); border:1px solid #1d3f38; border-radius:14px; overflow:hidden; }
-  iframe { display:block; width:100%; height:min(78vh, 760px); border:0; background:#fff; }
-  .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
-  a.btn { display:inline-block; padding:11px 18px; border-radius:999px; text-decoration:none;
-          font-size:14px; font-weight:700; border:1px solid var(--mint); color:var(--mint); }
-  a.btn.solid { background:var(--mint); color:var(--ink); }
-  footer { margin-top:34px; color:var(--muted); font-size:12.5px; line-height:1.9; }
-  footer a { color:var(--muted); }
-  code { font-family:"DejaVu Sans Mono", monospace; font-size:12px; color:var(--mint); }
-</style>
+<title>Ajanlar için bir kayıt defteri — agentic framework</title>
+<meta name="description" content="Sözleşme → zorlama → kanıt: ajan kayıt defteri, istemci SDK'sı, çalışma zamanı zorlaması ve eval kanıtı. Tek bir koşunun izi üzerinden anlatım.">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
-  <header>
-    <div>
-      <div class="kicker">AGENTIC FRAMEWORK</div>
-      <h1 id="title">Ajanlar için bir kayıt defteri</h1>
-      <p class="sub" id="subtitle">Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı</p>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-  </header>
 
-  <div class="meta" id="meta">İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil</div>
-
-  <div class="frame">
-    <iframe id="deck" src="out/agentic-governance-tr.pdf#view=FitH&toolbar=0&navpanes=0" title="Deck (PDF)"></iframe>
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">agentic framework</span>
+    <span class="spacer"></span>
+    <a class="pill" href="en.html">English</a>
+    <a class="pill" href="https://github.com/ilkerhalil/agent-registry">GitHub</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Tema">☾</button>
   </div>
+</div>
 
-  <div class="row">
-    <a class="btn solid" id="pdf" href="out/agentic-governance-tr.pdf">PDF indir</a>
-    <a class="btn" id="pptx" href="out/agentic-governance-tr.pptx">PowerPoint (.pptx)</a>
-    <a class="btn" href="https://github.com/ilkerhalil/agent-registry">agent-registry</a>
-  </div>
+<div class="wrap">
 
-  <footer>
-    <code>github.com/ilkerhalil/agent-registry</code> · control plane / kontrol düzlemi<br>
-    <code>github.com/ilkerhalil/agent-registry-sdk</code> · client contract / istemci sözleşmesi<br>
-    <code>github.com/ilkerhalil/agent-runner</code> · enforcement / zorlama<br>
-    <code>github.com/ilkerhalil/evalkit</code> · evidence / kanıt<br>
-    <br>
-    Slides are generated from <a href="deck/build.py">deck/build.py</a> and
-    <a href="deck/diagrams.py">deck/diagrams.py</a>:
-    <code>python deck/build.py tr en</code> → <code>soffice --convert-to pdf</code>.
-  </footer>
-</main>
+  <nav class="toc" aria-label="İçindekiler">
+    <div class="toc-title">İçindekiler</div>
+    <ol>
+      <li><a href="#neden">Neden</a></li>
+      <li><a href="#mimari">Mimari</a></li>
+      <li><a href="#iz">Bir koşunun izi</a></li>
+      <li><a href="#sozlesmeler">Üç sözleşme</a></li>
+      <li><a href="#kapilar">Sekiz kapı</a></li>
+      <li><a href="#calisma-zamani">Çalışma zamanı</a></li>
+      <li><a href="#mcp">MCP onayı</a></li>
+      <li><a href="#kanit">Kanıt</a></li>
+      <li><a href="#bolgeler">Bölge failover</a></li>
+      <li><a href="#ogrenme">Üretimden öğrenme</a></li>
+      <li><a href="#paketler">Paketler</a></li>
+      <li><a href="#sinirlar">Sınırlar</a></li>
+      <li><a href="#calistir">Kendin çalıştır</a></li>
+    </ol>
+  </nav>
 
-<script>
-  const copy = {
-    tr: {
-      title: "Ajanlar için bir kayıt defteri",
-      subtitle: "Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı",
-      meta: "İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil",
-      pdf: "PDF indir",
-      pptx: "PowerPoint (.pptx)",
-      label: "TR"
-    },
-    en: {
-      title: "A registry for your agents",
-      subtitle: "Contracts → enforcement → evidence: a governance line that actually runs",
-      meta: "İlker Halil Türer · December 2026 · 14 slides · 4 repos, 444 tests, all green",
-      pdf: "Download PDF",
-      pptx: "PowerPoint (.pptx)",
-      label: "EN"
-    }
-  };
+  <article>
 
-  function apply(lang) {
-    const c = copy[lang] || copy.tr;
-    document.documentElement.lang = lang;
-    document.getElementById("title").textContent = c.title;
-    document.getElementById("subtitle").textContent = c.subtitle;
-    document.getElementById("meta").textContent = c.meta;
-    document.getElementById("pdf").textContent = c.pdf;
-    document.getElementById("pptx").textContent = c.pptx;
-    document.getElementById("pdf").href = "out/agentic-governance-" + lang + ".pdf";
-    document.getElementById("pptx").href = "out/agentic-governance-" + lang + ".pptx";
-    document.getElementById("deck").src =
-      "out/agentic-governance-" + lang + ".pdf#view=FitH&toolbar=0&navpanes=0";
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-    });
-    try { localStorage.setItem("deck-lang", lang); } catch (e) {}
-  }
+    <div class="hero">
+      <div class="kicker">Agentic framework</div>
+      <h1>Ajanlar için bir kayıt defteri</h1>
+      <p class="lede">
+        Üç soru var: <strong>bu ajanın çalışmasına izin var mı</strong>, elindeki araçlar onaylı mı,
+        ve sonucu <strong>kim kanıtlayabilir</strong>? Bu dört repo, üç soruyu bir katalogda değil,
+        çalışma zamanında cevaplıyor.
+      </p>
+      <div class="chips">
+        <span class="chip">4 repo</span>
+        <span class="chip">444 test</span>
+        <span class="chip">8 kapı</span>
+        <span class="chip">4 yeşil CI</span>
+        <span class="chip">imzalı kanıt</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/ilkerhalil/agent-registry">agent-registry →</a>
+        <a class="btn" href="out/agentic-governance-tr.pdf">Sunum (PDF)</a>
+        <a class="btn" href="https://github.com/ilkerhalil/agent-runner">agent-runner</a>
+        <a class="btn" href="https://github.com/ilkerhalil/evalkit">evalkit</a>
+      </div>
+    </div>
 
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { apply(b.dataset.lang); });
-  });
+    <section id="neden">
+      <h2><span class="num">01</span>Neden</h2>
+      <p>
+        Bir kayıt defteri genelde “hangi ajanlar var” sorusunu cevaplar. Üretimde sorulan soru bu
+        değil. Üretimde sorulan soru şu: <em>şu an çalışan sürüm gerçekten onaylanmış sürüm mü,
+        elindeki araçlar onaylı mı, ve bunu kim imzaladı?</em>
+      </p>
+      <p>Aynı yerden gelen üç kırılma var:</p>
+      <ul>
+        <li>
+          <strong>Kopyalanan sözleşme.</strong> Her ekip manifesti kendi kodunda doğrular. Kural
+          aynı görünse de kopya sayısı kadar sapma üretir; ilk sapan kopya kimsenin görmediği yerde
+          olur.
+        </li>
+        <li>
+          <strong>Kanıtsız eval.</strong> Eval sonucu bir dosyadır: kopyalanır, düzenlenir, sonra
+          “kanıt” diye sunulur. Hangi veriyle, hangi harness sürümüyle ölçüldüğü yazmıyorsa
+          doğrulanamaz.
+        </li>
+        <li>
+          <strong>Görünmeyen çalışma.</strong> Ajanın hangi sürümle, hangi araçlarla ve kaça
+          çalıştığı dağınık loglarda kalır; fatura geldiğinde kimse toplamı çıkaramaz.
+        </li>
+      </ul>
+      <blockquote>
+        <p>
+          Bu yüzden registry bir katalog değil: çalışma zamanının tek doğruluk kaynağı ve denetim
+          defteri.
+        </p>
+      </blockquote>
+    </section>
 
-  let initial = "tr";
-  try { initial = localStorage.getItem("deck-lang") || "tr"; } catch (e) {}
-  if (location.hash === "#en") initial = "en";
-  if (initial === "en") apply("en");
-</script>
+    <section id="mimari">
+      <h2><span class="num">02</span>Mimari: iki düzlem, dört parça</h2>
+      <p>
+        Kontrol düzlemi karar verir; veri düzlemi o kararın dışına çıkamaz. Ajanın kodu, model
+        istemcisine ya da araç tutamacına doğrudan ulaşamaz — arada duran tek kapı var.
+      </p>
+
+      <figure>
+        <img src="deck/assets/planes-tr.png" alt="Kontrol düzlemi (registry) ve veri düzlemi (sdk + runner) şeması">
+        <figcaption>
+          Solda karar: manifest, kapılar, kataloglar, denetim defteri. Sağda çalışma: imzalı
+          resolve, canlı grant, tek kapı, model ve araç çağrıları, attestation. Altta kanıt üreten
+          evalkit.
+        </figcaption>
+      </figure>
+
+      <div class="cards">
+        <div class="card">
+          <h4>agent-registry</h4>
+          <p>Kontrol düzlemi. Manifestler, sekiz kapı, kataloglar, append-only denetim defteri.</p>
+          <div class="meta">356 test</div>
+        </div>
+        <div class="card">
+          <h4>agent-registry-sdk</h4>
+          <p>İstemci sözleşmesi. İmzalanan gövdeyi üreten tek fonksiyon; pydantic + cryptography.</p>
+          <div class="meta">10 test</div>
+        </div>
+        <div class="card">
+          <h4>agent-runner</h4>
+          <p>Veri düzlemi. Resolve eder, grant alır, her çağrıyı denetler, sonucu bildirir.</p>
+          <div class="meta">44 test · %94 kapsam</div>
+        </div>
+        <div class="card">
+          <h4>evalkit</h4>
+          <p>Kanıt üretimi. Dataset hash'i, harness sürümü, regresyon kapısı.</p>
+          <div class="meta">34 test · %93 kapsam</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iz">
+      <h2><span class="num">03</span>Bir koşunun izi</h2>
+      <p>
+        Tek bir hasar ihbarı: <strong>CLM-42</strong>, “Motor hasarı için ne yapmalıyım?” Ajan
+        <code>claim-triage</code>, sürüm <code>1.0.819</code>. Aşağıdaki çıktı gerçek bir
+        çalıştırmadan; her satır bir adım.
+      </p>
+
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<pre><span class="step">▸ 0. schema (migrations applied, idempotent)</span>
+  <span class="ok">✓ agentregistry schema up to date</span>
+  <span class="ok">✓ registry listening on http://127.0.0.1:45999 (pid 2597222)</span>
+
+<span class="step">▸ 1. catalogs (gate needs tools, model and the owning team)</span>
+  <span class="ok">✓ 2 tools · 1 model · 1 team registered</span>
+
+<span class="step">▸ 2. register the agent</span>
+  <span class="ok">✓ acme/claim-triage-runner-e2e already registered</span>
+
+<span class="step">▸ 3. immutable version 1.0.819</span>
+  <span class="ok">✓ manifest_hash sha256:35946bc583b32b0c80c24342c1c…</span>
+
+<span class="step">▸ 4. eval evidence + validate</span>
+  <span class="ok">✓ state validated · success_rate 0.947</span>
+
+<span class="step">▸ 5. promote — the gate re-runs server-side</span>
+  <span class="ok">✓ active in prod</span>
+
+<span class="step">▸ 6. runner: resolve → grant → model → tools → attest</span>
+  <span class="ok">✓ claim-triage-runner-e2e@1.0.819 · Routed CLM-42 to the motor desk.</span>
+  <span class="ok">✓ cost $0.000447 · 2 model calls · 1 tool calls</span>
+  <span class="ok">✓ attested=True run_id=99cff19c488b4bb2ba9b216d501e2db5</span>
+
+<span class="step">▸ 7. enforcement inside that same resolved version</span>
+  <span class="ok">✓ unlisted tool refused: tool 'crm.delete' is not listed in manifest.tools</span>
+
+<span class="step">▸ 8. database: the attestation row really exists</span>
+  <span class="dim">· runtime_attestation: 99cff19c488b4bb2… 1.0.819 prod/default by e2e-runtime</span>
+
+<span class="step">▸ 9. coverage metric from the registry</span>
+  <span class="dim">· agent_registry_attestations_total{tenant="acme"} 6</span>
+  <span class="dim">· agent_registry_runtime_coverage_ratio{tenant="acme"} 1.0000</span>
+
+<span class="step">▸ 10. ledger: the signed root that covers this run</span>
+  <span class="dim">· tree_size 34 · root sha256:6db974f3ceeb751529644…</span>
+  <span class="dim">· signed_at 2026-12-03T15:13:40+00:00 · signature hmac-sha256:default:937f…</span></pre>
+      </div>
+
+      <h3>Bu izde dikkat edilecek üç şey</h3>
+      <ul>
+        <li>
+          <strong>7. adım işin kalbi.</strong> <code>crm.delete</code> gerçek bir MCP aracı
+          olabilir; manifestte yazmadığı için <em>hiç çağrılmadı</em>. Kural araç çalıştıktan
+          sonra değil, çalışmadan önce uygulanıyor.
+        </li>
+        <li>
+          <strong>3. adım bir numara değil, parmak izi.</strong> Sürümün kimliği
+          <code>manifest_hash</code>. Manifestte tek karakter değişse “aynı sürüm” iddiası çürür.
+        </li>
+        <li>
+          <strong>8. adım raporu satıra çeviriyor.</strong> Runner “gönderdim” demekle kalınmıyor;
+          satır okunuyor, içindeki hash resolve edilenle karşılaştırılıyor.
+        </li>
+      </ul>
+    </section>
+
+    <section id="sozlesmeler">
+      <h2><span class="num">04</span>Üç sözleşme</h2>
+      <p>Her biri farklı bir soruya cevap verir ve farklı bir yerde doğrulanır.</p>
+
+      <table class="table">
+        <thead>
+          <tr><th>Sözleşme</th><th>Sorusu</th><th>Nerede durur</th><th>Kim doğrular</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Manifest</td>
+            <td>Hangi sürüm, hangi araçlar, hangi veri kapsamı?</td>
+            <td class="muted">Registry'de; resolve imzalı döner</td>
+            <td class="muted">Runtime, yerelde (SDK anahtarıyla)</td>
+          </tr>
+          <tr>
+            <td>Grant</td>
+            <td>Bu çalıştırma ne yapabilir, ne zamana kadar?</td>
+            <td class="muted">Registry'de, TTL'li ve kapsamlı</td>
+            <td class="muted">Runner — her araç çağrısında</td>
+          </tr>
+          <tr>
+            <td>Eval</td>
+            <td>Bu sürüm iyi mi, kimin ölçümüyle?</td>
+            <td class="muted">evalkit sonucunda; dataset hash'i ile</td>
+            <td class="muted">Registry kapısı, terfi anında</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Üçü de <strong>fail-closed</strong>: bilinmeyen fiyatlı model çalışmaz, imzasız manifest
+        kabul edilmez, onaysız araç ya da şema sapması görülürse hiçbir araç verilmez. “Bilmiyorum”
+        durumu “izin var” diye yorumlanmıyor.
+      </p>
+    </section>
+
+    <section id="kapilar">
+      <h2><span class="num">05</span>Sekiz kapı</h2>
+      <p>
+        Bir manifest tek başına sürümü aktifleştirmez. Terfi anında kapıyı sunucu yeniden koşar:
+        istemci “geçtim” diyemez.
+      </p>
+
+      <div class="code">
+<pre>$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+      --eval-result examples/claim-triage.eval.json
+
+[PASS] manifest_schema  claim-triage@2.3.1
+[PASS] eval_evidence    300 cases · sha256:7b1e4c9a2f8d35… · evalkit-1.3.0 · unsigned, not required
+[PASS] eval             0.947 ≥ 0.920
+[PASS] data_scopes      all scopes allowed
+[PASS] team             on-call: hasar-nobet
+[PASS] tools            all tools registered
+[PASS] models           all models registered
+[PASS] scope_conflict   no conflict
+
+RESULT: PASS</pre>
+      </div>
+
+      <p>Kanıt dosyası verilmezse aynı komut aynı yerde durur:</p>
+
+      <div class="code">
+<pre>[FAIL] eval_evidence    no eval result supplied
+[FAIL] eval             no eval result supplied
+RESULT: FAIL</pre>
+      </div>
+
+      <table class="table">
+        <thead><tr><th>Kapı</th><th>Ne sorar</th></tr></thead>
+        <tbody>
+          <tr><td>manifest_schema</td><td>Alanlar, tipler ve sürüm biçimi tutarlı mı?</td></tr>
+          <tr><td>eval_evidence</td><td>Kanıt var mı; dataset hash'i ve harness sürümü yazılı mı?</td></tr>
+          <tr><td>eval</td><td>Başarı oranı eşiği geçiyor mu?</td></tr>
+          <tr><td>data_scopes</td><td>İstenen kapsamlar bu ekip için açık mı?</td></tr>
+          <tr><td>team</td><td>Sahip ekip ve nöbetçi tanımlı mı?</td></tr>
+          <tr><td>tools</td><td>Her araç katalogda ve onaylı mı?</td></tr>
+          <tr><td>models</td><td>Model ve fiyatı biliniyor mu?</td></tr>
+          <tr><td>scope_conflict</td><td>Kapsamlar birbirini iptal ediyor mu?</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Denetim tarafı ayrı bir söz: audit tablosunda <code>UPDATE</code> ve <code>DELETE</code>
+        trigger'la reddedilir; değişiklik yalnız Git'ten gelir.
+      </p>
+    </section>
+
+    <section id="calisma-zamani">
+      <h2><span class="num">06</span>Çalışma zamanında tek kapı</h2>
+      <p>
+        Ajan kodu <code>RunContext</code> üzerinden konuşur. Model çağrısı bütçeyi ölçer; araç
+        çağrısı allowlist, kapsam, canlı imza ve şema sapmasını denetler. İkisi de aynı yerden
+        geçtiği için “bir yolunu bulup çağırmak” mümkün değil.
+      </p>
+
+      <figure>
+        <img src="deck/assets/gate-tr.png" alt="RunContext tek kapısı: model çağrısı, araç çağrısı ve MCP aracı">
+        <figcaption>
+          Handler doğrudan modele ya da araca ulaşamaz. Reddedilen çağrı
+          <code>ToolNotAllowed</code> veya <code>ToolDriftDetected</code> ile döner ve span'a
+          yazılır.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>Manifestte olmayan araç: <strong>çağrılmaz</strong>.</li>
+        <li>Grant'ın kapsamadığı scope: <strong>çağrılmaz</strong>.</li>
+        <li>Fiyatı bilinmeyen model: <strong>çalışma yok</strong> — sessizce tahmin edilmez.</li>
+        <li>Onaylı şemadan sapan MCP aracı: <strong>hiçbir araç verilmez</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="mcp">
+      <h2><span class="num">07</span>MCP'de adı değil şemayı onayla</h2>
+      <p>
+        Bir aracın adı sabit kalırken şeması değişebilir — asıl risk orada. Bu yüzden onay, adı
+        değil <strong>şemanın hash'ini</strong> kapsıyor: registry'de <code>tool_catalog</code>
+        satırında, çalışma anında ise Git'te duran <code>mcp.lock.json</code> kopyasında.
+      </p>
+
+      <div class="code">
+<pre>kb.search CHANGED
+registry approves sha256:2db5826642ab…
+live schema hashes to  sha256:31fa4686614f…
+
+[FAIL] tool_drift: live schema for 'kb.search' does not match the approved hash;
+       refusing to write the lock</pre>
+      </div>
+
+      <p>
+        Kilit yazılmazsa çalıştırma araç seti oluşmadan durur. Onayın iki yerde olması bilinçli:
+        karar registry'de (sahibi, denetim kaydı, iptal ucu var), kopya ise kodla birlikte
+        incelenebilsin diye Git'te. Runtime rolü katalogları okuyamaz; veritabanında kalan bir
+        kilit incelemede görünmez.
+      </p>
+    </section>
+
+    <section id="kanit">
+      <h2><span class="num">08</span>Kanıt</h2>
+      <p>
+        Her koşu bir attestation bırakır: sürüm, manifest hash'i, sonuç, hata kodu ve maliyet.
+        Sonuç göndermeyen eski istemci <code>unknown</code> olarak yazılır — başarı varsayılmaz.
+        “Sürüm aktif mi” ile “sürüm sağlıklı mı” ayrı sorulardır.
+      </p>
+      <p>
+        Denetim defteri, her istekte yeniden hesaplanan bir Merkle ağacına dayanıyor. İki tür kanıt
+        var: <strong>dahil etme</strong> (“bu satır bu kökte”) ve <strong>tutarlılık</strong> (“dün
+        bugünün ön eki”). Kök imzalanır, böylece yayımlanmış bir kök sessizce yeniden yazılamaz.
+      </p>
+
+      <div class="code">
+<pre>GET /v1/transparency/root
+{"tree_size": 34, "root_hash": "sha256:6db974f3…", "signed_at": "2026-12-03T15:13:40Z",
+ "signature": "hmac-sha256:default:937f…"}
+
+GET /v1/transparency/consistency?from_size=16
+{"from_size": 16, "from_root": "sha256:…", "to_size": 34, "to_root": "sha256:6db974f3…",
+ "path": ["sha256:…", "…"]}</pre>
+      </div>
+
+      <p>
+        Append-only trigger'lar bir süper yöneticinin tabloyu silmesini engellemez. Ama yayımlanmış
+        imzalı kök, o sessiz yeniden yazmayı herkese görünür kılar: eski kök artık yeni kökün ön
+        eki değildir.
+      </p>
+    </section>
+
+    <section id="bolgeler">
+      <h2><span class="num">09</span>Bölge failover ve drain</h2>
+      <p>
+        Bölge sırası ortamdan geliyor; imzalanan <code>region</code> ise <em>istenen</em> bölge
+        olarak kalıyor. Böylece eski istemciler doğrulamaya devam ederken, gerçekte hangi bölgenin
+        servis ettiği ayrı alanda dürüstçe raporlanıyor.
+      </p>
+
+      <div class="code">
+<pre>REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
+
+POST /v1/agents/acme/claim-triage/deployments/prod/eu:drain
+{"region": "eu", "status": "draining"}
+
+# drain sonrası resolve
+{"region": "eu", "served_region": "us", "region_chain": ["eu", "us"], "fallback": true}</pre>
+      </div>
+
+      <p>
+        Zincir tükenirse cevap 404 ve <code>regions_tried</code> olur: hangi bölgelerin denendiği
+        gizlenmez. Başarısız çözümlemeler <code>region_failovers_total</code> metriğine düşer.
+      </p>
+    </section>
+
+    <section id="ogrenme">
+      <h2><span class="num">10</span>Üretimden öğrenme, kanıtla</h2>
+      <p>
+        Runner her koşuyu jurnale yazar (varsayılan kapalı; görev metni sakladığı için). Biriken
+        izlerden vaka üretilir, ama <strong>beklenen çıktıyı model yazmaz</strong> — kendi cevabını
+        doğru kabul eden bir eval, ölçtüğü şeyle aynı fikirde olur.
+      </p>
+
+      <div class="code">
+<pre>$ evalkit import-traces --journal examples/journal.jsonl \
+      --labels labels.json --out cases.jsonl
+
+imported 2 case(s) from 3 run(s) · 2 labelled · 0 unlabelled · 1 failed run(s) skipped
+  · dataset sha256:e768d58a130d… → cases.jsonl
+
+$ evalkit check --result new.json --baseline baseline.json
+[FAIL] regression gate
+success_rate delta -0.2500
+! cases that used to pass now fail: ['triage-004']</pre>
+      </div>
+
+      <p>
+        Hatalı koşu vaka olmaz: “hata” ile “yanlış cevap” aynı şey değil. Etiketsiz vaka görünür
+        kalır ve <code>--fail-on-unlabeled</code> ile CI'yı düşürür.
+      </p>
+    </section>
+
+    <section id="paketler">
+      <h2><span class="num">11</span>Paketler</h2>
+      <p>
+        İstemci sözleşmesi ayrı bir paket. Ajan konteynerine sunucu yığınını koymak tedarik
+        zincirini büyütmekten başka işe yaramıyor: ajanın ihtiyacı iki bağımlılık, sunucunun
+        ihtiyacı FastAPI ve Postgres.
+      </p>
+
+      <table class="table">
+        <thead><tr><th>Repo</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
+        <tbody>
+          <tr><td>agent-registry</td><td>Kontrol düzlemi, API, denetim defteri</td><td>356 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>agent-registry-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td>agent-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>44 · %94</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %93</td><td class="muted">sdk + httpx</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Ayrım sırasında registry'de 1028 satır shim'e indi; eski import yolları çalışmaya devam
+        ediyor. İki tüketici venv'inde <code>fastapi</code>, <code>psycopg</code> ve
+        <code>uvicorn</code> yok; CI süresi 25–30 saniye.
+      </p>
+    </section>
+
+    <section id="sinirlar">
+      <h2><span class="num">12</span>Dürüst sınırlar</h2>
+      <ul>
+        <li>
+          <strong>Şeffaflık log sunucusu yok.</strong> Tutarlılık kanıtı var, ama kökü biz
+          yayımlıyoruz; dışarıdan bağımsız bir gözlemci tutmuyor. Gerçek şeffaflık için ayrı bir
+          log sunucusu ve gossip gerekir.
+        </li>
+        <li>
+          <strong>Merkle ağacı her istekte baştan kuruluyor.</strong> Bu doğru ama pahalı:
+          milyonlarca satırda artımlı yapı ve imzalı checkpoint'ler gerekir.
+        </li>
+        <li>
+          <strong>Bölge failover'ı mantıksal.</strong> Veri replikasyonu ve çok bölgeli veritabanı
+          kapsam dışı; şu an tek Postgres var.
+        </li>
+        <li>
+          <strong>PyPI'da isimler başkasının.</strong> <code>agent-registry-sdk</code>,
+          <code>agent-runner</code> ve <code>evalkit</code> adları alınmış. Yayın, isim kararı ve
+          trusted publisher tanımıyla birlikte yapılacak.
+        </li>
+        <li>
+          <strong>Politika motoru ayrı bir iş.</strong> MCP onayı katalogda duruyor; “kim, hangi
+          aracı, hangi saatte çağırabilir” sorusu henüz ayrı bir bileşen değil.
+        </li>
+      </ul>
+    </section>
+
+    <section id="calistir">
+      <h2><span class="num">13</span>Kendin çalıştır</h2>
+      <p>
+        Postgres 5433'te açıkken (docker compose) tüm hikâye yirmi saniyede yeniden üretilir. Betik
+        her koşuda yeni bir sürüm numarası üretir; tekrar edilebilir.
+      </p>
+
+      <div class="code">
+<pre># kontrol düzlemi
+cd ~/projects/agentic-framework
+uv sync
+uv run pytest                       # 356 passed, 6 skipped
+uv run agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+      --eval-result examples/claim-triage.eval.json
+
+# uçtan uca: kayıt → sürüm → eval → terfi → resolve → koşu → attestation → kök
+cd ~/projects/agent-runner
+uv run python examples/e2e_real_registry.py
+
+# kanıt: jurnaldan vaka, regresyon kapısı
+cd ~/projects/evalkit
+uv run evalkit import-traces --journal examples/journal.jsonl \
+      --labels labels.json --out cases.jsonl</pre>
+      </div>
+
+      <div class="note">
+        <p>
+          Bu sayfadaki tüm çıktı gerçek çalıştırmalardan alındı; hiçbiri örnek diye uydurulmadı.
+          Sayılar repolardan ölçüldü: 356 + 10 + 44 + 34 = 444 test.
+        </p>
+      </div>
+    </section>
+
+    <footer class="page">
+      <p>
+        <a href="https://github.com/ilkerhalil/agent-registry">agent-registry</a> ·
+        <a href="https://github.com/ilkerhalil/agent-registry-sdk">agent-registry-sdk</a> ·
+        <a href="https://github.com/ilkerhalil/agent-runner">agent-runner</a> ·
+        <a href="https://github.com/ilkerhalil/evalkit">evalkit</a>
+      </p>
+      <p>
+        Sunum: <a href="out/agentic-governance-tr.pdf">PDF</a> ·
+        <a href="out/agentic-governance-tr.pptx">PowerPoint</a> ·
+        <a href="en.html">English</a>
+      </p>
+      <p>MIT · İlker Halil Türer, Aralık 2026</p>
+    </footer>
+
+  </article>
+</div>
+
+<script src="assets/site.js"></script>
 </body>
 </html>

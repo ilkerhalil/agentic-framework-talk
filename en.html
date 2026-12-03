@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A registry for your agents — agentic framework</title>
+<meta name="description" content="Contracts → enforcement → evidence: an agent registry, a client SDK, runtime enforcement and eval evidence, told through one run.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">agentic framework</span>
+    <span class="spacer"></span>
+    <a class="pill" href="index.html">Türkçe</a>
+    <a class="pill" href="https://github.com/ilkerhalil/agent-registry">GitHub</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">☾</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <nav class="toc" aria-label="Contents">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#neden">Why</a></li>
+      <li><a href="#mimari">Architecture</a></li>
+      <li><a href="#iz">One run, traced</a></li>
+      <li><a href="#sozlesmeler">Three contracts</a></li>
+      <li><a href="#kapilar">Eight gates</a></li>
+      <li><a href="#calisma-zamani">Run time</a></li>
+      <li><a href="#mcp">MCP approval</a></li>
+      <li><a href="#kanit">Evidence</a></li>
+      <li><a href="#bolgeler">Region failover</a></li>
+      <li><a href="#ogrenme">Learning from production</a></li>
+      <li><a href="#paketler">Packages</a></li>
+      <li><a href="#sinirlar">Limits</a></li>
+      <li><a href="#calistir">Run it yourself</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <div class="hero">
+      <div class="kicker">Agentic framework</div>
+      <h1>A registry for your agents</h1>
+      <p class="lede">
+        Three questions: <strong>is this agent allowed to run</strong>, are its tools approved, and
+        <strong>who can prove it</strong>? These four repos answer all three at run time, not in a
+        catalog.
+      </p>
+      <div class="chips">
+        <span class="chip">4 repos</span>
+        <span class="chip">444 tests</span>
+        <span class="chip">8 gates</span>
+        <span class="chip">4 green CI</span>
+        <span class="chip">signed evidence</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/ilkerhalil/agent-registry">agent-registry →</a>
+        <a class="btn" href="out/agentic-governance-en.pdf">Deck (PDF)</a>
+        <a class="btn" href="https://github.com/ilkerhalil/agent-runner">agent-runner</a>
+        <a class="btn" href="https://github.com/ilkerhalil/evalkit">evalkit</a>
+      </div>
+    </div>
+
+    <section id="neden">
+      <h2><span class="num">01</span>Why</h2>
+      <p>
+        A registry usually answers “which agents exist”. That is not the question production asks.
+        Production asks: <em>is the version running right now the approved version, are its tools
+        approved, and who signed off on it?</em>
+      </p>
+      <p>Three failures come from the same place:</p>
+      <ul>
+        <li>
+          <strong>The contract gets copied.</strong> Every team validates the manifest in its own
+          code. The rule looks the same, but each copy drifts — and the first copy to drift fails
+          where nobody is looking.
+        </li>
+        <li>
+          <strong>Eval without provenance.</strong> An eval result is a file: copied, edited, then
+          presented as evidence. If it does not say which dataset and which harness version
+          produced it, it cannot be checked.
+        </li>
+        <li>
+          <strong>Invisible runs.</strong> Which version ran, with which tools, at what cost, stays
+          scattered across logs; when the invoice arrives nobody can add it up.
+        </li>
+      </ul>
+      <blockquote>
+        <p>
+          So the registry is not a catalog: it is the runtime's single source of truth and its
+          audit ledger.
+        </p>
+      </blockquote>
+    </section>
+
+    <section id="mimari">
+      <h2><span class="num">02</span>Architecture: two planes, four parts</h2>
+      <p>
+        The control plane decides; the data plane cannot step outside that decision. Agent code
+        cannot reach a model client or a tool handle directly — there is one gate in between.
+      </p>
+
+      <figure>
+        <img src="deck/assets/planes-en.png" alt="Control plane (registry) and data plane (sdk + runner)">
+        <figcaption>
+          Left: the decision — manifest, gates, catalogs, audit ledger. Right: the run — signed
+          resolve, live grant, the single gate, model and tool calls, attestation. Below it,
+          evalkit produces the evidence.
+        </figcaption>
+      </figure>
+
+      <div class="cards">
+        <div class="card">
+          <h4>agent-registry</h4>
+          <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
+          <div class="meta">356 tests</div>
+        </div>
+        <div class="card">
+          <h4>agent-registry-sdk</h4>
+          <p>The client contract. One function builds the signed body; pydantic + cryptography.</p>
+          <div class="meta">10 tests</div>
+        </div>
+        <div class="card">
+          <h4>agent-runner</h4>
+          <p>Data plane. Resolves, takes a grant, checks every call, reports the outcome.</p>
+          <div class="meta">44 tests · 94% coverage</div>
+        </div>
+        <div class="card">
+          <h4>evalkit</h4>
+          <p>Evidence. Dataset hash, harness version, regression gate.</p>
+          <div class="meta">34 tests · 93% coverage</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iz">
+      <h2><span class="num">03</span>One run, traced</h2>
+      <p>
+        A single claim: <strong>CLM-42</strong>, “what should I do about motor damage?” Agent
+        <code>claim-triage</code>, version <code>1.0.819</code>. The output below is a real run;
+        each block is a step.
+      </p>
+
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<pre><span class="step">▸ 0. schema (migrations applied, idempotent)</span>
+  <span class="ok">✓ agentregistry schema up to date</span>
+  <span class="ok">✓ registry listening on http://127.0.0.1:45999 (pid 2597222)</span>
+
+<span class="step">▸ 1. catalogs (gate needs tools, model and the owning team)</span>
+  <span class="ok">✓ 2 tools · 1 model · 1 team registered</span>
+
+<span class="step">▸ 2. register the agent</span>
+  <span class="ok">✓ acme/claim-triage-runner-e2e already registered</span>
+
+<span class="step">▸ 3. immutable version 1.0.819</span>
+  <span class="ok">✓ manifest_hash sha256:35946bc583b32b0c80c24342c1c…</span>
+
+<span class="step">▸ 4. eval evidence + validate</span>
+  <span class="ok">✓ state validated · success_rate 0.947</span>
+
+<span class="step">▸ 5. promote — the gate re-runs server-side</span>
+  <span class="ok">✓ active in prod</span>
+
+<span class="step">▸ 6. runner: resolve → grant → model → tools → attest</span>
+  <span class="ok">✓ claim-triage-runner-e2e@1.0.819 · Routed CLM-42 to the motor desk.</span>
+  <span class="ok">✓ cost $0.000447 · 2 model calls · 1 tool calls</span>
+  <span class="ok">✓ attested=True run_id=99cff19c488b4bb2ba9b216d501e2db5</span>
+
+<span class="step">▸ 7. enforcement inside that same resolved version</span>
+  <span class="ok">✓ unlisted tool refused: tool 'crm.delete' is not listed in manifest.tools</span>
+
+<span class="step">▸ 8. database: the attestation row really exists</span>
+  <span class="dim">· runtime_attestation: 99cff19c488b4bb2… 1.0.819 prod/default by e2e-runtime</span>
+
+<span class="step">▸ 9. coverage metric from the registry</span>
+  <span class="dim">· agent_registry_attestations_total{tenant="acme"} 6</span>
+  <span class="dim">· agent_registry_runtime_coverage_ratio{tenant="acme"} 1.0000</span>
+
+<span class="step">▸ 10. ledger: the signed root that covers this run</span>
+  <span class="dim">· tree_size 34 · root sha256:6db974f3ceeb751529644…</span>
+  <span class="dim">· signed_at 2026-12-03T15:13:40+00:00 · signature hmac-sha256:default:937f…</span></pre>
+      </div>
+
+      <h3>Three things to notice</h3>
+      <ul>
+        <li>
+          <strong>Step 7 is the heart of it.</strong> <code>crm.delete</code> may well exist as an
+          MCP tool; it is not in the manifest, so it was <em>never called</em>. The rule applies
+          before the tool runs, not after.
+        </li>
+        <li>
+          <strong>Step 3 is a fingerprint, not a number.</strong> The version's identity is
+          <code>manifest_hash</code>. Change one character in the manifest and the claim “same
+          version” collapses.
+        </li>
+        <li>
+          <strong>Step 8 turns a report into a row.</strong> The runner does not get to say “sent”;
+          the row is read back and its hash compared with what was resolved.
+        </li>
+      </ul>
+    </section>
+
+    <section id="sozlesmeler">
+      <h2><span class="num">04</span>Three contracts</h2>
+      <p>Each answers a different question and is verified in a different place.</p>
+
+      <table class="table">
+        <thead>
+          <tr><th>Contract</th><th>Question</th><th>Where it lives</th><th>Who verifies</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Manifest</td>
+            <td>Which version, which tools, which data scopes?</td>
+            <td class="muted">In the registry; resolve returns it signed</td>
+            <td class="muted">The runtime, locally (SDK keys)</td>
+          </tr>
+          <tr>
+            <td>Grant</td>
+            <td>What may this run do, and until when?</td>
+            <td class="muted">In the registry, scoped and time-boxed</td>
+            <td class="muted">The runner, on every tool call</td>
+          </tr>
+          <tr>
+            <td>Eval</td>
+            <td>Is this version good, measured by whom?</td>
+            <td class="muted">In the evalkit result, with a dataset hash</td>
+            <td class="muted">The registry gate, at promotion</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        All three <strong>fail closed</strong>: a model with no price does not run, an unsigned
+        manifest is not accepted, an unapproved tool or a schema drift means no tools at all.
+        “I don't know” is never read as “allowed”.
+      </p>
+    </section>
+
+    <section id="kapilar">
+      <h2><span class="num">05</span>Eight gates</h2>
+      <p>
+        A manifest alone does not activate a version. At promotion the server re-runs the gate: the
+        client cannot claim it passed.
+      </p>
+
+      <div class="code">
+<pre>$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+      --eval-result examples/claim-triage.eval.json
+
+[PASS] manifest_schema  claim-triage@2.3.1
+[PASS] eval_evidence    300 cases · sha256:7b1e4c9a2f8d35… · evalkit-1.3.0 · unsigned, not required
+[PASS] eval             0.947 ≥ 0.920
+[PASS] data_scopes      all scopes allowed
+[PASS] team             on-call: hasar-nobet
+[PASS] tools            all tools registered
+[PASS] models           all models registered
+[PASS] scope_conflict   no conflict
+
+RESULT: PASS</pre>
+      </div>
+
+      <p>Without the evidence file the same command stops at the same place:</p>
+
+      <div class="code">
+<pre>[FAIL] eval_evidence    no eval result supplied
+[FAIL] eval             no eval result supplied
+RESULT: FAIL</pre>
+      </div>
+
+      <table class="table">
+        <thead><tr><th>Gate</th><th>What it asks</th></tr></thead>
+        <tbody>
+          <tr><td>manifest_schema</td><td>Are the fields, types and version format consistent?</td></tr>
+          <tr><td>eval_evidence</td><td>Is there evidence, with a dataset hash and harness version?</td></tr>
+          <tr><td>eval</td><td>Does the success rate clear the threshold?</td></tr>
+          <tr><td>data_scopes</td><td>Are the requested scopes open to this team?</td></tr>
+          <tr><td>team</td><td>Is there an owning team and an on-call rotation?</td></tr>
+          <tr><td>tools</td><td>Is every tool in the catalog and approved?</td></tr>
+          <tr><td>models</td><td>Is the model known, with a price?</td></tr>
+          <tr><td>scope_conflict</td><td>Do the scopes cancel each other out?</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        The audit side is a separate promise: <code>UPDATE</code> and <code>DELETE</code> on the
+        audit table are rejected by triggers; changes only arrive through Git.
+      </p>
+    </section>
+
+    <section id="calisma-zamani">
+      <h2><span class="num">06</span>One gate at run time</h2>
+      <p>
+        Agent code talks through <code>RunContext</code>. A model call meters the budget; a tool
+        call checks allowlist, scope, live signature and schema drift. Both go through the same
+        place, so “finding another way to call it” is not available.
+      </p>
+
+      <figure>
+        <img src="deck/assets/gate-en.png" alt="The RunContext gate: model call, tool call, MCP tool">
+        <figcaption>
+          The handler cannot reach a model or a tool directly. A refused call comes back as
+          <code>ToolNotAllowed</code> or <code>ToolDriftDetected</code> and lands in a span.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>A tool that is not in the manifest: <strong>not called</strong>.</li>
+        <li>A scope the grant does not cover: <strong>not called</strong>.</li>
+        <li>A model with no known price: <strong>no run</strong> — the price is not guessed.</li>
+        <li>An MCP tool whose schema drifted: <strong>no tools at all</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="mcp">
+      <h2><span class="num">07</span>Approve the MCP schema, not the name</h2>
+      <p>
+        A tool's name can stay the same while its schema changes — that is where the risk sits. So
+        approval covers the <strong>schema hash</strong>: in the registry's
+        <code>tool_catalog</code> row, and at run time in the <code>mcp.lock.json</code> copy that
+        lives in Git.
+      </p>
+
+      <div class="code">
+<pre>kb.search CHANGED
+registry approves sha256:2db5826642ab…
+live schema hashes to  sha256:31fa4686614f…
+
+[FAIL] tool_drift: live schema for 'kb.search' does not match the approved hash;
+       refusing to write the lock</pre>
+      </div>
+
+      <p>
+        No lock means the run stops before it builds a tool set. Having the approval in two places
+        is deliberate: the decision lives in the registry (owner, audit trail, revoke endpoint),
+        while the copy sits in Git so it can be reviewed with the code. The runtime role cannot
+        read catalogs, and a lock left in a database is invisible in review.
+      </p>
+    </section>
+
+    <section id="kanit">
+      <h2><span class="num">08</span>Evidence</h2>
+      <p>
+        Every run leaves an attestation: version, manifest hash, outcome, error code, cost. An old
+        client that reports no outcome is recorded as <code>unknown</code> — success is never
+        assumed. “Is the version active” and “is the version healthy” are different questions.
+      </p>
+      <p>
+        The audit ledger rests on a Merkle tree recomputed on every request. Two kinds of proof
+        exist: <strong>inclusion</strong> (“this row is in this root”) and
+        <strong>consistency</strong> (“yesterday is a prefix of today”). The root is signed, so a
+        published root cannot be silently rewritten.
+      </p>
+
+      <div class="code">
+<pre>GET /v1/transparency/root
+{"tree_size": 34, "root_hash": "sha256:6db974f3…", "signed_at": "2026-12-03T15:13:40Z",
+ "signature": "hmac-sha256:default:937f…"}
+
+GET /v1/transparency/consistency?from_size=16
+{"from_size": 16, "from_root": "sha256:…", "to_size": 34, "to_root": "sha256:6db974f3…",
+ "path": ["sha256:…", "…"]}</pre>
+      </div>
+
+      <p>
+        Append-only triggers do not stop a superuser from dropping them. But a published, signed
+        root makes that rewrite visible to everyone: the old root is no longer a prefix of the new
+        one.
+      </p>
+    </section>
+
+    <section id="bolgeler">
+      <h2><span class="num">09</span>Region failover and drain</h2>
+      <p>
+        The region order comes from the environment; the signed <code>region</code> stays the
+        <em>requested</em> one. Old clients keep verifying, while the region that actually served
+        the call is reported honestly in its own field.
+      </p>
+
+      <div class="code">
+<pre>REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
+
+POST /v1/agents/acme/claim-triage/deployments/prod/eu:drain
+{"region": "eu", "status": "draining"}
+
+# resolve after the drain
+{"region": "eu", "served_region": "us", "region_chain": ["eu", "us"], "fallback": true}</pre>
+      </div>
+
+      <p>
+        If the chain runs out the answer is 404 with <code>regions_tried</code>: which regions were
+        tried is not hidden. Failed resolutions land in
+        <code>region_failovers_total</code>.
+      </p>
+    </section>
+
+    <section id="ogrenme">
+      <h2><span class="num">10</span>Learning from production, with evidence</h2>
+      <p>
+        The runner journals every run (off by default, because it stores the task text). Cases are
+        built from those traces, but <strong>the model never writes the expected answer</strong> —
+        an eval that accepts the model's own answer just agrees with the thing it measures.
+      </p>
+
+      <div class="code">
+<pre>$ evalkit import-traces --journal examples/journal.jsonl \
+      --labels labels.json --out cases.jsonl
+
+imported 2 case(s) from 3 run(s) · 2 labelled · 0 unlabelled · 1 failed run(s) skipped
+  · dataset sha256:e768d58a130d… → cases.jsonl
+
+$ evalkit check --result new.json --baseline baseline.json
+[FAIL] regression gate
+success_rate delta -0.2500
+! cases that used to pass now fail: ['triage-004']</pre>
+      </div>
+
+      <p>
+        A failed run does not become a case: “error” and “wrong answer” are different things. An
+        unlabelled case stays visible and fails CI with <code>--fail-on-unlabeled</code>.
+      </p>
+    </section>
+
+    <section id="paketler">
+      <h2><span class="num">11</span>Packages</h2>
+      <p>
+        The client contract is its own package. Shipping the server stack into an agent container
+        only grows the supply chain: the agent needs two dependencies, the server needs FastAPI and
+        Postgres.
+      </p>
+
+      <table class="table">
+        <thead><tr><th>Repo</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
+        <tbody>
+          <tr><td>agent-registry</td><td>Control plane, API, audit ledger</td><td>356 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>agent-registry-sdk</td><td>Client contract, signing, grants</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td>agent-runner</td><td>Enforcement, MCP lock, journal</td><td>44 · 94%</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 93%</td><td class="muted">sdk + httpx</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        The split shrank the registry by 1028 lines into shims; old import paths keep working.
+        Neither consumer venv has <code>fastapi</code>, <code>psycopg</code> or
+        <code>uvicorn</code>; CI runs in 25–30 seconds.
+      </p>
+    </section>
+
+    <section id="sinirlar">
+      <h2><span class="num">12</span>Honest limits</h2>
+      <ul>
+        <li>
+          <strong>No transparency log server.</strong> Consistency proofs exist, but we publish the
+          root ourselves; no independent observer watches it. Real transparency needs a separate
+          log server and gossip.
+        </li>
+        <li>
+          <strong>The Merkle tree is rebuilt on every request.</strong> Correct, but expensive:
+          millions of rows need an incremental structure and signed checkpoints.
+        </li>
+        <li>
+          <strong>Region failover is logical.</strong> Data replication and multi-region databases
+          are out of scope; there is one Postgres today.
+        </li>
+        <li>
+          <strong>The PyPI names belong to someone else.</strong> <code>agent-registry-sdk</code>,
+          <code>agent-runner</code> and <code>evalkit</code> are taken. Publishing waits on a naming
+          decision and a trusted publisher.
+        </li>
+        <li>
+          <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
+          “who may call which tool, when” is not yet its own component.
+        </li>
+      </ul>
+    </section>
+
+    <section id="calistir">
+      <h2><span class="num">13</span>Run it yourself</h2>
+      <p>
+        With Postgres on 5433 (docker compose) the whole story is reproducible in twenty seconds.
+        The script allocates a fresh version number each time, so it is safe to re-run.
+      </p>
+
+      <div class="code">
+<pre># control plane
+cd ~/projects/agentic-framework
+uv sync
+uv run pytest                       # 356 passed, 6 skipped
+uv run agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+      --eval-result examples/claim-triage.eval.json
+
+# end to end: register → version → eval → promote → resolve → run → attestation → root
+cd ~/projects/agent-runner
+uv run python examples/e2e_real_registry.py
+
+# evidence: journal to cases, then the regression gate
+cd ~/projects/evalkit
+uv run evalkit import-traces --journal examples/journal.jsonl \
+      --labels labels.json --out cases.jsonl</pre>
+      </div>
+
+      <div class="note">
+        <p>
+          Every output on this page came from a real run; none of it is illustrative. The numbers
+          were measured from the repos: 356 + 10 + 44 + 34 = 444 tests.
+        </p>
+      </div>
+    </section>
+
+    <footer class="page">
+      <p>
+        <a href="https://github.com/ilkerhalil/agent-registry">agent-registry</a> ·
+        <a href="https://github.com/ilkerhalil/agent-registry-sdk">agent-registry-sdk</a> ·
+        <a href="https://github.com/ilkerhalil/agent-runner">agent-runner</a> ·
+        <a href="https://github.com/ilkerhalil/evalkit">evalkit</a>
+      </p>
+      <p>
+        Deck: <a href="out/agentic-governance-en.pdf">PDF</a> ·
+        <a href="out/agentic-governance-en.pptx">PowerPoint</a> ·
+        <a href="index.html">Türkçe</a>
+      </p>
+      <p>MIT · İlker Halil Türer, December 2026</p>
+    </footer>
+
+  </article>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
