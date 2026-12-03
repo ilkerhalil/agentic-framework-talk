@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajanlar için bir kayıt defteri — sunum</title>
+<style>
+  :root { --ink:#0B1F1C; --mint:#90E0D0; --muted:#7E9A94; --paper:#0E2622; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#fff;
+         font-family:"DejaVu Sans", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
+  .kicker { color:var(--mint); letter-spacing:.16em; font-size:12px; font-weight:700; }
+  h1 { font-size: clamp(28px, 5vw, 46px); line-height:1.1; margin:.4em 0 .3em; }
+  p.sub { color:var(--mint); font-size: clamp(15px, 2.2vw, 19px); margin:0 0 26px; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:26px; }
+  .frame { background:var(--paper); border:1px solid #1d3f38; border-radius:14px; overflow:hidden; }
+  iframe { display:block; width:100%; height:min(78vh, 760px); border:0; background:#fff; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+  a.btn { display:inline-block; padding:11px 18px; border-radius:999px; text-decoration:none;
+          font-size:14px; font-weight:700; border:1px solid var(--mint); color:var(--mint); }
+  a.btn.solid { background:var(--mint); color:var(--ink); }
+  footer { margin-top:34px; color:var(--muted); font-size:12.5px; line-height:1.9; }
+  footer a { color:var(--muted); }
+  code { font-family:"DejaVu Sans Mono", monospace; font-size:12px; color:var(--mint); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">AGENTIC FRAMEWORK</div>
+  <h1>Ajanlar için bir kayıt defteri</h1>
+  <p class="sub">Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı</p>
+  <div class="meta">İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil</div>
+
+  <div class="frame">
+    <iframe src="out/agentic-governance-tr.pdf" title="Sunum (PDF)"></iframe>
+  </div>
+
+  <div class="row">
+    <a class="btn solid" href="out/agentic-governance-tr.pdf">PDF indir</a>
+    <a class="btn" href="out/agentic-governance-tr.pptx">PowerPoint (.pptx)</a>
+    <a class="btn" href="https://github.com/ilkerhalil/agent-registry">agent-registry</a>
+  </div>
+
+  <footer>
+    <code>github.com/ilkerhalil/agent-registry</code> · kontrol düzlemi<br>
+    <code>github.com/ilkerhalil/agent-registry-sdk</code> · istemci sözleşmesi<br>
+    <code>github.com/ilkerhalil/agent-runner</code> · zorlama<br>
+    <code>github.com/ilkerhalil/evalkit</code> · kanıt<br>
+    <br>
+    Slaytlar <a href="deck/deck.py">deck/deck.py</a> ve <a href="deck/diagrams.py">deck/diagrams.py</a>
+    ile üretilir: <code>/tmp/deckenv/bin/python deck/deck.py</code> → <code>soffice --convert-to pdf</code>.
+  </footer>
+</main>
+</body>
+</html>
