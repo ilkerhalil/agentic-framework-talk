@@ -3,17 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajanlar için bir kayıt defteri — sunum</title>
+<title>A registry for your agents — deck / Ajanlar için bir kayıt defteri — sunum</title>
 <style>
   :root { --ink:#0B1F1C; --mint:#90E0D0; --muted:#7E9A94; --paper:#0E2622; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--ink); color:#fff;
          font-family:"DejaVu Sans", system-ui, -apple-system, sans-serif; }
-  main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 64px; }
+  header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
   .kicker { color:var(--mint); letter-spacing:.16em; font-size:12px; font-weight:700; }
-  h1 { font-size: clamp(28px, 5vw, 46px); line-height:1.1; margin:.4em 0 .3em; }
-  p.sub { color:var(--mint); font-size: clamp(15px, 2.2vw, 19px); margin:0 0 26px; }
-  .meta { color:var(--muted); font-size:13px; margin-bottom:26px; }
+  h1 { font-size: clamp(26px, 4.6vw, 42px); line-height:1.12; margin:.4em 0 .3em; max-width: 15em; }
+  p.sub { color:var(--mint); font-size: clamp(15px, 2.2vw, 18px); margin:0 0 18px; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:24px; }
+  .lang { display:flex; gap:6px; flex:0 0 auto; padding-top:6px; }
+  .lang button {
+    font: inherit; font-size:13px; font-weight:700; letter-spacing:.06em;
+    padding:7px 14px; border-radius:999px; cursor:pointer;
+    background:transparent; color:var(--muted); border:1px solid #26504a;
+  }
+  .lang button[aria-pressed="true"] { background:var(--mint); color:var(--ink); border-color:var(--mint); }
   .frame { background:var(--paper); border:1px solid #1d3f38; border-radius:14px; overflow:hidden; }
   iframe { display:block; width:100%; height:min(78vh, 760px); border:0; background:#fff; }
   .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
@@ -27,30 +35,87 @@
 </head>
 <body>
 <main>
-  <div class="kicker">AGENTIC FRAMEWORK</div>
-  <h1>Ajanlar için bir kayıt defteri</h1>
-  <p class="sub">Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı</p>
-  <div class="meta">İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil</div>
+  <header>
+    <div>
+      <div class="kicker">AGENTIC FRAMEWORK</div>
+      <h1 id="title">Ajanlar için bir kayıt defteri</h1>
+      <p class="sub" id="subtitle">Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="meta" id="meta">İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil</div>
 
   <div class="frame">
-    <iframe src="out/agentic-governance-tr.pdf" title="Sunum (PDF)"></iframe>
+    <iframe id="deck" src="out/agentic-governance-tr.pdf" title="Deck (PDF)"></iframe>
   </div>
 
   <div class="row">
-    <a class="btn solid" href="out/agentic-governance-tr.pdf">PDF indir</a>
-    <a class="btn" href="out/agentic-governance-tr.pptx">PowerPoint (.pptx)</a>
+    <a class="btn solid" id="pdf" href="out/agentic-governance-tr.pdf">PDF indir</a>
+    <a class="btn" id="pptx" href="out/agentic-governance-tr.pptx">PowerPoint (.pptx)</a>
     <a class="btn" href="https://github.com/ilkerhalil/agent-registry">agent-registry</a>
   </div>
 
   <footer>
-    <code>github.com/ilkerhalil/agent-registry</code> · kontrol düzlemi<br>
-    <code>github.com/ilkerhalil/agent-registry-sdk</code> · istemci sözleşmesi<br>
-    <code>github.com/ilkerhalil/agent-runner</code> · zorlama<br>
-    <code>github.com/ilkerhalil/evalkit</code> · kanıt<br>
+    <code>github.com/ilkerhalil/agent-registry</code> · control plane / kontrol düzlemi<br>
+    <code>github.com/ilkerhalil/agent-registry-sdk</code> · client contract / istemci sözleşmesi<br>
+    <code>github.com/ilkerhalil/agent-runner</code> · enforcement / zorlama<br>
+    <code>github.com/ilkerhalil/evalkit</code> · evidence / kanıt<br>
     <br>
-    Slaytlar <a href="deck/deck.py">deck/deck.py</a> ve <a href="deck/diagrams.py">deck/diagrams.py</a>
-    ile üretilir: <code>/tmp/deckenv/bin/python deck/deck.py</code> → <code>soffice --convert-to pdf</code>.
+    Slides are generated from <a href="deck/build.py">deck/build.py</a> and
+    <a href="deck/diagrams.py">deck/diagrams.py</a>:
+    <code>python deck/build.py tr en</code> → <code>soffice --convert-to pdf</code>.
   </footer>
 </main>
+
+<script>
+  const copy = {
+    tr: {
+      title: "Ajanlar için bir kayıt defteri",
+      subtitle: "Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı",
+      meta: "İlker Halil Türer · Aralık 2026 · 14 slayt · 4 repo, 444 test, hepsi yeşil",
+      pdf: "PDF indir",
+      pptx: "PowerPoint (.pptx)",
+      label: "TR"
+    },
+    en: {
+      title: "A registry for your agents",
+      subtitle: "Contracts → enforcement → evidence: a governance line that actually runs",
+      meta: "İlker Halil Türer · December 2026 · 14 slides · 4 repos, 444 tests, all green",
+      pdf: "Download PDF",
+      pptx: "PowerPoint (.pptx)",
+      label: "EN"
+    }
+  };
+
+  function apply(lang) {
+    const c = copy[lang] || copy.tr;
+    document.documentElement.lang = lang;
+    document.getElementById("title").textContent = c.title;
+    document.getElementById("subtitle").textContent = c.subtitle;
+    document.getElementById("meta").textContent = c.meta;
+    document.getElementById("pdf").textContent = c.pdf;
+    document.getElementById("pptx").textContent = c.pptx;
+    document.getElementById("pdf").href = "out/agentic-governance-" + lang + ".pdf";
+    document.getElementById("pptx").href = "out/agentic-governance-" + lang + ".pptx";
+    document.getElementById("deck").src = "out/agentic-governance-" + lang + ".pdf";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem("deck-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.lang); });
+  });
+
+  let initial = "tr";
+  try { initial = localStorage.getItem("deck-lang") || "tr"; } catch (e) {}
+  if (location.hash === "#en") initial = "en";
+  if (initial === "en") apply("en");
+</script>
 </body>
 </html>
