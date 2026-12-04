@@ -40,7 +40,7 @@ TEXT: dict[str, dict] = {
         "cover_title": "Ajanlar için\nbir kayıt defteri",
         "cover_sub": "Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı",
         "cover_chips": "agent-registry · agent-registry-sdk · agent-runner · evalkit",
-        "cover_meta": "İlker Halil Türer  ·  Aralık 2026  ·  4 repo, 444 test, hepsi yeşil",
+        "cover_meta": "İlker Halil Türer  ·  Aralık 2026  ·  4 repo, 458 test, hepsi yeşil",
         "footer": "agentic framework",
         "s2_title": "Katalog, çalışma zamanını bağlamıyor",
         "s2_kicker": "Üç kırılma aynı yerden geliyor: sözleşme kopyalanıyor.",
@@ -164,12 +164,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Bugünkü tablo",
         "s12_kicker": "Dördü de public, dördü de yeşil.",
         "s12_kpis": [
-            ("356", "agent-registry", "kontrol düzlemi,\n6 atlanan test"),
+            ("370", "agent-registry", "kontrol düzlemi,\n6 atlanan test"),
             ("10", "agent-registry-sdk", "istemci sözleşmesi,\nikibağımlılık"),
             ("44", "agent-runner", "zorlama,\n%94 kapsam"),
             ("34", "evalkit", "kanıt üretimi,\n%93 kapsam"),
         ],
-        "s12_line": "444 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
+        "s12_line": "458 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
         "geçiyor",
         "s12_mono": "Her repo tek komutla kuruluyor: uv sync && uv run pytest",
         "s13_title": "Dürüst sınırlar",
@@ -193,7 +193,7 @@ TEXT: dict[str, dict] = {
         "cover_title": "A registry for\nyour agents",
         "cover_sub": "Contracts → enforcement → evidence: a governance line that actually runs",
         "cover_chips": "agent-registry · agent-registry-sdk · agent-runner · evalkit",
-        "cover_meta": "İlker Halil Türer  ·  December 2026  ·  4 repos, 444 tests, all green",
+        "cover_meta": "İlker Halil Türer  ·  December 2026  ·  4 repos, 458 tests, all green",
         "footer": "agentic framework",
         "s2_title": "A catalog does not bind the runtime",
         "s2_kicker": "Three failures, one root cause: the contract gets copied.",
@@ -327,12 +327,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Where we stand today",
         "s12_kicker": "All four are public, all four are green.",
         "s12_kpis": [
-            ("356", "agent-registry", "control plane,\n6 skipped tests"),
+            ("370", "agent-registry", "control plane,\n6 skipped tests"),
             ("10", "agent-registry-sdk", "client contract,\ntwo dependencies"),
             ("44", "agent-runner", "enforcement,\n94% coverage"),
             ("34", "evalkit", "evidence,\n93% coverage"),
         ],
-        "s12_line": "444 tests · four CI pipelines · the registry image builds and passes a smoke "
+        "s12_line": "458 tests · four CI pipelines · the registry image builds and passes a smoke "
         "test in Docker",
         "s12_mono": "Each repo installs with one command: uv sync && uv run pytest",
         "s13_title": "Honest limits",

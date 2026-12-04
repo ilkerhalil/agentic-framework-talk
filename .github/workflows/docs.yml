@@ -1,0 +1,39 @@
+name: docs
+
+# Sayfadaki JSON örnekleri koddan üretilen şekillerle uyuşmak zorunda.
+# `to_size`/`path` gibi uydurma alan adları burada düşer.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1" # registry değişirse haftada bir yakala
+
+jobs:
+  shapes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ilkerhalil/agent-registry
+          path: registry
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract response shapes from the registry code
+        run: python scripts/gen_shapes.py --registry registry --out assets/api-shapes.json
+
+      - name: Fail if the committed shapes are stale
+        run: |
+          if ! git diff --exit-code -- assets/api-shapes.json; then
+            echo "::error::assets/api-shapes.json is stale — regenerate it with scripts/gen_shapes.py"
+            exit 1
+          fi
+
+      - name: Check every documented JSON body against those shapes
+        run: python scripts/check_docs.py

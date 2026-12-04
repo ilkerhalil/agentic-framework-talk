@@ -53,7 +53,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 repos</span>
-        <span class="chip">444 tests</span>
+        <span class="chip">458 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -118,7 +118,7 @@
         <div class="card">
           <h4>agent-registry</h4>
           <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">356 tests</div>
+          <div class="meta">370 tests</div>
         </div>
         <div class="card">
           <h4>agent-registry-sdk</h4>
@@ -359,7 +359,7 @@ live schema hashes to  sha256:31fa4686614f…
       </p>
 
       <div class="code">
-<pre>GET /v1/transparency/root
+<pre data-shape="transparency.root,transparency.consistency">GET /v1/transparency/root
 {"tree_size": 34, "root_hash": "sha256:6db974f3…",
  "signed_at": "2026-12-03T15:13:40.609949+00:00",
  "signature": "hmac-sha256:default:937f…"}
@@ -386,7 +386,7 @@ GET /v1/transparency/consistency?from_size=16
       </p>
 
       <div class="code">
-<pre>REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
+<pre data-shape="resolve.drain,resolve.resolve">REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
 
 POST /v1/agents/acme/claim-triage/deployments/prod/eu:drain
 {"drained": true, "env": "prod", "region": "eu"}
@@ -440,7 +440,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Repo</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td>agent-registry</td><td>Control plane, API, audit ledger</td><td>356 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>agent-registry</td><td>Control plane, API, audit ledger</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td>agent-registry-sdk</td><td>Client contract, signing, grants</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td>agent-runner</td><td>Enforcement, MCP lock, journal</td><td>44 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td>evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 93%</td><td class="muted">sdk + httpx</td></tr>
@@ -493,7 +493,7 @@ success_rate delta -0.2500
 <pre># control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 356 passed, 6 skipped
+uv run pytest                       # 370 passed, 6 skipped
 uv run agent-registry gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -511,7 +511,7 @@ uv run evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 356 + 10 + 44 + 34 = 444.
+          repos: 370 + 10 + 44 + 34 = 458.
         </p>
       </div>
     </section>

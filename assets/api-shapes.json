@@ -1,0 +1,69 @@
+{
+  "shapes": {
+    "resolve.attest": {
+      "keys": [
+        "attested_at",
+        "recorded",
+        "run_id"
+      ]
+    },
+    "resolve.drain": {
+      "keys": [
+        "drained",
+        "env",
+        "region"
+      ]
+    },
+    "resolve.resolve": {
+      "keys": [
+        "agent",
+        "canary",
+        "env",
+        "expires_at",
+        "fallback",
+        "grant",
+        "manifest",
+        "manifest_hash",
+        "region",
+        "region_chain",
+        "served_region",
+        "signature",
+        "tenant",
+        "version"
+      ]
+    },
+    "transparency.consistency": {
+      "keys": [
+        "from_root",
+        "from_size",
+        "proof",
+        "root_hash",
+        "signature",
+        "signed_at",
+        "tree_size"
+      ]
+    },
+    "transparency.proof": {
+      "keys": [
+        "audit_id",
+        "index",
+        "leaf",
+        "leaf_hash",
+        "proof",
+        "root_hash",
+        "signature",
+        "signed_at",
+        "tree_size"
+      ]
+    },
+    "transparency.root": {
+      "keys": [
+        "root_hash",
+        "signature",
+        "signed_at",
+        "tree_size"
+      ]
+    }
+  },
+  "source": "agent-registry"
+}

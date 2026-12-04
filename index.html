@@ -53,7 +53,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 repo</span>
-        <span class="chip">444 test</span>
+        <span class="chip">458 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -118,7 +118,7 @@
         <div class="card">
           <h4>agent-registry</h4>
           <p>Kontrol düzlemi. Manifestler, sekiz kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">356 test</div>
+          <div class="meta">370 test</div>
         </div>
         <div class="card">
           <h4>agent-registry-sdk</h4>
@@ -357,7 +357,7 @@ live schema hashes to  sha256:31fa4686614f…
       </p>
 
       <div class="code">
-<pre>GET /v1/transparency/root
+<pre data-shape="transparency.root,transparency.consistency">GET /v1/transparency/root
 {"tree_size": 34, "root_hash": "sha256:6db974f3…",
  "signed_at": "2026-12-03T15:13:40.609949+00:00",
  "signature": "hmac-sha256:default:937f…"}
@@ -384,7 +384,7 @@ GET /v1/transparency/consistency?from_size=16
       </p>
 
       <div class="code">
-<pre>REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
+<pre data-shape="resolve.drain,resolve.resolve">REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
 
 POST /v1/agents/acme/claim-triage/deployments/prod/eu:drain
 {"drained": true, "env": "prod", "region": "eu"}
@@ -437,7 +437,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Repo</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td>agent-registry</td><td>Kontrol düzlemi, API, denetim defteri</td><td>356 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>agent-registry</td><td>Kontrol düzlemi, API, denetim defteri</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td>agent-registry-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td>agent-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>44 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td>evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %93</td><td class="muted">sdk + httpx</td></tr>
@@ -490,7 +490,7 @@ success_rate delta -0.2500
 <pre># kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 356 passed, 6 skipped
+uv run pytest                       # 370 passed, 6 skipped
 uv run agent-registry gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -508,7 +508,7 @@ uv run evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 356 + 10 + 44 + 34 = 444 test.
+          repolardan ölçüldü: 370 + 10 + 44 + 34 = 458 test.
         </p>
       </div>
     </section>

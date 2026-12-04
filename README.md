@@ -17,13 +17,31 @@ the package split, and the honest limits.
 - `en.html` — English page, same sections and anchors
 - `assets/site.css`, `assets/site.js` — no framework, no build step: theme toggle, TOC
   highlighting, copy buttons
+- `assets/api-shapes.json` — response shapes extracted from the registry code (see below)
 - `deck/assets/{planes,gate}-{tr,en}.png` — the two diagrams, one pair per language
 - `out/agentic-governance-{tr,en}.pdf|pptx` — the 14-slide deck, linked from the page
 - `deck/build.py`, `deck/diagrams.py` — the slide sources (python-pptx + PIL)
 
-Every number on the page comes from the repos: `agent-registry` 356 tests (+6 skipped),
-`agent-registry-sdk` 10, `agent-runner` 44 (94% coverage), `evalkit` 34 (93% coverage) — 444 in
+Every number on the page comes from the repos: `agent-registry` 370 tests (+6 skipped),
+`agent-registry-sdk` 10, `agent-runner` 44 (94% coverage), `evalkit` 34 (93% coverage) — 458 in
 total, four green CI pipelines. Every terminal block is a real run, not an illustration.
+
+## Documented responses are checked against the code
+
+A page that shows a JSON body is making a testable claim. Two scripts keep that claim honest, and
+CI runs both on every push:
+
+```bash
+# 1. read the response shapes out of the registry source (AST, nothing executed)
+scripts/gen_shapes.py --registry ../agentic-framework --out assets/api-shapes.json
+
+# 2. compare every <pre data-shape="..."> block with those shapes
+scripts/check_docs.py
+```
+
+`check_docs.py` fails when a page invents a field — it is what caught `to_size`/`path` in an
+earlier draft of the consistency example. The CI job also fails if `assets/api-shapes.json` is
+stale relative to `agent-registry` main, so a renamed field cannot sit quietly in the site.
 
 ## Local preview
 
