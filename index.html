@@ -358,12 +358,14 @@ live schema hashes to  sha256:31fa4686614f…
 
       <div class="code">
 <pre>GET /v1/transparency/root
-{"tree_size": 34, "root_hash": "sha256:6db974f3…", "signed_at": "2026-12-03T15:13:40Z",
+{"tree_size": 34, "root_hash": "sha256:6db974f3…",
+ "signed_at": "2026-12-03T15:13:40.609949+00:00",
  "signature": "hmac-sha256:default:937f…"}
 
 GET /v1/transparency/consistency?from_size=16
-{"from_size": 16, "from_root": "sha256:…", "to_size": 34, "to_root": "sha256:6db974f3…",
- "path": ["sha256:…", "…"]}</pre>
+{"from_size": 16, "from_root": "sha256:…", "proof": ["sha256:…", "…"],
+ "tree_size": 34, "root_hash": "sha256:6db974f3…",
+ "signed_at": "…", "signature": "hmac-sha256:default:…"}</pre>
       </div>
 
       <p>
@@ -385,9 +387,9 @@ GET /v1/transparency/consistency?from_size=16
 <pre>REGION_FAILOVER='{"eu": ["us"]}'     →     eu  →  us  →  default
 
 POST /v1/agents/acme/claim-triage/deployments/prod/eu:drain
-{"region": "eu", "status": "draining"}
+{"drained": true, "env": "prod", "region": "eu"}
 
-# drain sonrası resolve
+# drain sonrası resolve (yanıt kısaltıldı: manifest ve grant alanları çıkarıldı)
 {"region": "eu", "served_region": "us", "region_chain": ["eu", "us"], "fallback": true}</pre>
       </div>
 
@@ -504,8 +506,9 @@ uv run evalkit import-traces --journal examples/journal.jsonl \
 
       <div class="note">
         <p>
-          Bu sayfadaki tüm çıktı gerçek çalıştırmalardan alındı; hiçbiri örnek diye uydurulmadı.
-          Sayılar repolardan ölçüldü: 356 + 10 + 44 + 34 = 444 test.
+          Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
+          çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
+          repolardan ölçüldü: 356 + 10 + 44 + 34 = 444 test.
         </p>
       </div>
     </section>
