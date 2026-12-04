@@ -1,6 +1,6 @@
 # A registry for your agents
 
-The publishing site for the agentic framework: a long-form, README-style page in Turkish and
+The publishing site for **docket** (the registry for agents): a long-form, README-style page in Turkish and
 English, plus the 14-slide deck it grew out of.
 
 **Site:** https://ilkerhalil.github.io/agentic-framework-talk/ ·

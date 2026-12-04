@@ -36,12 +36,12 @@ W, H = 13.333, 7.5
 
 TEXT: dict[str, dict] = {
     "tr": {
-        "cover_kicker": "AGENTIC FRAMEWORK",
+        "cover_kicker": "DOCKET",
         "cover_title": "Ajanlar için\nbir kayıt defteri",
         "cover_sub": "Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı",
         "cover_chips": "docket · docket-sdk · docket-runner · docket-evalkit",
         "cover_meta": "İlker Halil Türer  ·  Aralık 2026  ·  4 repo, 458 test, hepsi yeşil",
-        "footer": "agentic framework",
+        "footer": "docket",
         "s2_title": "Katalog, çalışma zamanını bağlamıyor",
         "s2_kicker": "Üç kırılma aynı yerden geliyor: sözleşme kopyalanıyor.",
         "s2_bullets": [
@@ -189,12 +189,12 @@ TEXT: dict[str, dict] = {
         "s14_meta": "Sorular · İlker Halil Türer",
     },
     "en": {
-        "cover_kicker": "AGENTIC FRAMEWORK",
+        "cover_kicker": "DOCKET",
         "cover_title": "A registry for\nyour agents",
         "cover_sub": "Contracts → enforcement → evidence: a governance line that actually runs",
         "cover_chips": "docket · docket-sdk · docket-runner · docket-evalkit",
         "cover_meta": "İlker Halil Türer  ·  December 2026  ·  4 repos, 458 tests, all green",
-        "footer": "agentic framework",
+        "footer": "docket",
         "s2_title": "A catalog does not bind the runtime",
         "s2_kicker": "Three failures, one root cause: the contract gets copied.",
         "s2_bullets": [
