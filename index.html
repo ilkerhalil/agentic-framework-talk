@@ -116,22 +116,22 @@
 
       <div class="cards">
         <div class="card">
-          <h4>agent-registry</h4>
+          <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, sekiz kapı, kataloglar, append-only denetim defteri.</p>
           <div class="meta">370 test</div>
         </div>
         <div class="card">
-          <h4>agent-registry-sdk</h4>
+          <h4>docket-sdk</h4>
           <p>İstemci sözleşmesi. İmzalanan gövdeyi üreten tek fonksiyon; pydantic + cryptography.</p>
           <div class="meta">10 test</div>
         </div>
         <div class="card">
-          <h4>agent-runner</h4>
+          <h4>docket-runner</h4>
           <p>Veri düzlemi. Resolve eder, grant alır, her çağrıyı denetler, sonucu bildirir.</p>
           <div class="meta">44 test · %94 kapsam</div>
         </div>
         <div class="card">
-          <h4>evalkit</h4>
+          <h4>docket-evalkit</h4>
           <p>Kanıt üretimi. Dataset hash'i, harness sürümü, regresyon kapısı.</p>
           <div class="meta">34 test · %93 kapsam</div>
         </div>
@@ -250,7 +250,7 @@
       </p>
 
       <div class="code">
-<pre>$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+<pre>$ docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
 [PASS] manifest_schema  claim-triage@2.3.1
@@ -435,12 +435,12 @@ success_rate delta -0.2500
       </p>
 
       <table class="table">
-        <thead><tr><th>Repo</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
+        <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td>agent-registry</td><td>Kontrol düzlemi, API, denetim defteri</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td>agent-registry-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
-          <tr><td>agent-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>44 · %94</td><td class="muted">sdk + httpx</td></tr>
-          <tr><td>evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %93</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-server</td><td>Kontrol düzlemi, API, denetim defteri</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>docket-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td>docket-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>44 · %94</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %93</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
 
@@ -468,9 +468,10 @@ success_rate delta -0.2500
           kapsam dışı; şu an tek Postgres var.
         </li>
         <li>
-          <strong>PyPI'da isimler başkasının.</strong> <code>agent-registry-sdk</code>,
-          <code>agent-runner</code> ve <code>evalkit</code> adları alınmış. Yayın, isim kararı ve
-          trusted publisher tanımıyla birlikte yapılacak.
+          <strong>PyPI yayını henüz yok.</strong> <code>docket-server</code>,
+          <code>docket-sdk</code>, <code>docket-runner</code> ve <code>docket-evalkit</code> adları
+          boş; paketler derleniyor ve temiz bir venv'de kuruluyor. Eksik olan tek şey PyPI tarafındaki
+          <em>pending publisher</em> tanımı ve ilk tag.
         </li>
         <li>
           <strong>Politika motoru ayrı bir iş.</strong> MCP onayı katalogda duruyor; “kim, hangi
@@ -491,7 +492,7 @@ success_rate delta -0.2500
 cd ~/projects/agentic-framework
 uv sync
 uv run pytest                       # 370 passed, 6 skipped
-uv run agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
 # uçtan uca: kayıt → sürüm → eval → terfi → resolve → koşu → attestation → kök
@@ -500,7 +501,7 @@ uv run python examples/e2e_real_registry.py
 
 # kanıt: jurnaldan vaka, regresyon kapısı
 cd ~/projects/evalkit
-uv run evalkit import-traces --journal examples/journal.jsonl \
+uv run docket-evalkit import-traces --journal examples/journal.jsonl \
       --labels labels.json --out cases.jsonl</pre>
       </div>
 

@@ -116,22 +116,22 @@
 
       <div class="cards">
         <div class="card">
-          <h4>agent-registry</h4>
+          <h4>docket-server</h4>
           <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
           <div class="meta">370 tests</div>
         </div>
         <div class="card">
-          <h4>agent-registry-sdk</h4>
+          <h4>docket-sdk</h4>
           <p>The client contract. One function builds the signed body; pydantic + cryptography.</p>
           <div class="meta">10 tests</div>
         </div>
         <div class="card">
-          <h4>agent-runner</h4>
+          <h4>docket-runner</h4>
           <p>Data plane. Resolves, takes a grant, checks every call, reports the outcome.</p>
           <div class="meta">44 tests · 94% coverage</div>
         </div>
         <div class="card">
-          <h4>evalkit</h4>
+          <h4>docket-evalkit</h4>
           <p>Evidence. Dataset hash, harness version, regression gate.</p>
           <div class="meta">34 tests · 93% coverage</div>
         </div>
@@ -251,7 +251,7 @@
       </p>
 
       <div class="code">
-<pre>$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+<pre>$ docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
 [PASS] manifest_schema  claim-triage@2.3.1
@@ -438,12 +438,12 @@ success_rate delta -0.2500
       </p>
 
       <table class="table">
-        <thead><tr><th>Repo</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
+        <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td>agent-registry</td><td>Control plane, API, audit ledger</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td>agent-registry-sdk</td><td>Client contract, signing, grants</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
-          <tr><td>agent-runner</td><td>Enforcement, MCP lock, journal</td><td>44 · 94%</td><td class="muted">sdk + httpx</td></tr>
-          <tr><td>evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 93%</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>docket-sdk</td><td>Client contract, signing, grants</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td>docket-runner</td><td>Enforcement, MCP lock, journal</td><td>44 · 94%</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 93%</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
 
@@ -471,9 +471,10 @@ success_rate delta -0.2500
           are out of scope; there is one Postgres today.
         </li>
         <li>
-          <strong>The PyPI names belong to someone else.</strong> <code>agent-registry-sdk</code>,
-          <code>agent-runner</code> and <code>evalkit</code> are taken. Publishing waits on a naming
-          decision and a trusted publisher.
+          <strong>Nothing is on PyPI yet.</strong> <code>docket-server</code>,
+          <code>docket-sdk</code>, <code>docket-runner</code> and <code>docket-evalkit</code> are all
+          free; the wheels build and install into a clean venv. What is missing is the
+          <em>pending publisher</em> on PyPI and the first tag.
         </li>
         <li>
           <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
@@ -494,7 +495,7 @@ success_rate delta -0.2500
 cd ~/projects/agentic-framework
 uv sync
 uv run pytest                       # 370 passed, 6 skipped
-uv run agent-registry gate --manifest examples/claim-triage.manifest.yaml \
+uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
 # end to end: register → version → eval → promote → resolve → run → attestation → root
@@ -503,7 +504,7 @@ uv run python examples/e2e_real_registry.py
 
 # evidence: journal to cases, then the regression gate
 cd ~/projects/evalkit
-uv run evalkit import-traces --journal examples/journal.jsonl \
+uv run docket-evalkit import-traces --journal examples/journal.jsonl \
       --labels labels.json --out cases.jsonl</pre>
       </div>
 

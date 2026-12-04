@@ -39,7 +39,7 @@ TEXT: dict[str, dict] = {
         "cover_kicker": "AGENTIC FRAMEWORK",
         "cover_title": "Ajanlar için\nbir kayıt defteri",
         "cover_sub": "Sözleşme → zorlama → kanıt: çalışan bir yönetişim hattı",
-        "cover_chips": "agent-registry · agent-registry-sdk · agent-runner · evalkit",
+        "cover_chips": "docket · docket-sdk · docket-runner · docket-evalkit",
         "cover_meta": "İlker Halil Türer  ·  Aralık 2026  ·  4 repo, 458 test, hepsi yeşil",
         "footer": "agentic framework",
         "s2_title": "Katalog, çalışma zamanını bağlamıyor",
@@ -75,7 +75,7 @@ TEXT: dict[str, dict] = {
             "Audit tablosunda UPDATE/DELETE trigger'la reddedilir; değişiklik Git'ten gelir.",
         ],
         "s5_code": [
-            "$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \\",
+            "$ docket gate --manifest examples/claim-triage.manifest.yaml \\",
             "      --eval-result examples/claim-triage.eval.json",
             "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · evalkit-1.3.0",
             "[PASS] eval           0.947 ≥ 0.920",
@@ -135,7 +135,7 @@ TEXT: dict[str, dict] = {
             "Etiketsiz vaka görünür kalır ve --fail-on-unlabeled ile CI'yı düşürür.",
         ],
         "s10_code": [
-            "$ evalkit import-traces --journal runs.jsonl \\",
+            "$ docket-evalkit import-traces --journal runs.jsonl \\",
             "      --labels labels.json --out cases.jsonl",
             "imported 2 case(s) from 3 run(s) · 1 labelled",
             "  · 1 unlabelled · 1 failed run(s) skipped",
@@ -153,8 +153,8 @@ TEXT: dict[str, dict] = {
         "s11_kicker": "Ajan konteynerine sunucu yığını koymak, tedarik zincirini büyütmekten "
         "başka işe yaramaz.",
         "s11_panels": [
-            ("agent-registry — kontrol düzlemi", "fastapi · uvicorn · psycopg · postgres"),
-            ("agent-registry-sdk — istemci", "pydantic · cryptography"),
+            ("docket-server — kontrol düzlemi", "fastapi · uvicorn · psycopg · postgres"),
+            ("docket-sdk — istemci", "pydantic · cryptography"),
         ],
         "s11_bullets": [
             "Registry 1028 satırı shim'e indirdi; eski import yolları çalışmaya devam ediyor.",
@@ -164,10 +164,10 @@ TEXT: dict[str, dict] = {
         "s12_title": "Bugünkü tablo",
         "s12_kicker": "Dördü de public, dördü de yeşil.",
         "s12_kpis": [
-            ("370", "agent-registry", "kontrol düzlemi,\n6 atlanan test"),
-            ("10", "agent-registry-sdk", "istemci sözleşmesi,\nikibağımlılık"),
-            ("44", "agent-runner", "zorlama,\n%94 kapsam"),
-            ("34", "evalkit", "kanıt üretimi,\n%93 kapsam"),
+            ("370", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
+            ("10", "docket-sdk", "istemci sözleşmesi,\nikibağımlılık"),
+            ("44", "docket-runner", "zorlama,\n%94 kapsam"),
+            ("34", "docket-evalkit", "kanıt üretimi,\n%93 kapsam"),
         ],
         "s12_line": "458 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
         "geçiyor",
@@ -192,7 +192,7 @@ TEXT: dict[str, dict] = {
         "cover_kicker": "AGENTIC FRAMEWORK",
         "cover_title": "A registry for\nyour agents",
         "cover_sub": "Contracts → enforcement → evidence: a governance line that actually runs",
-        "cover_chips": "agent-registry · agent-registry-sdk · agent-runner · evalkit",
+        "cover_chips": "docket · docket-sdk · docket-runner · docket-evalkit",
         "cover_meta": "İlker Halil Türer  ·  December 2026  ·  4 repos, 458 tests, all green",
         "footer": "agentic framework",
         "s2_title": "A catalog does not bind the runtime",
@@ -228,7 +228,7 @@ TEXT: dict[str, dict] = {
             "UPDATE/DELETE on the audit table is rejected by triggers; changes come from Git.",
         ],
         "s5_code": [
-            "$ agent-registry gate --manifest examples/claim-triage.manifest.yaml \\",
+            "$ docket gate --manifest examples/claim-triage.manifest.yaml \\",
             "      --eval-result examples/claim-triage.eval.json",
             "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · evalkit-1.3.0",
             "[PASS] eval           0.947 ≥ 0.920",
@@ -297,7 +297,7 @@ TEXT: dict[str, dict] = {
             "An unlabelled case stays visible and fails CI with --fail-on-unlabeled.",
         ],
         "s10_code": [
-            "$ evalkit import-traces --journal runs.jsonl \\",
+            "$ docket-evalkit import-traces --journal runs.jsonl \\",
             "      --labels labels.json --out cases.jsonl",
             "imported 2 case(s) from 3 run(s) · 1 labelled",
             "  · 1 unlabelled · 1 failed run(s) skipped",
@@ -315,7 +315,7 @@ TEXT: dict[str, dict] = {
         "s11_kicker": "Shipping the server stack into an agent container only grows the supply "
         "chain.",
         "s11_panels": [
-            ("agent-registry — control plane", "fastapi · uvicorn · psycopg · postgres"),
+            ("docket-server — control plane", "fastapi · uvicorn · psycopg · postgres"),
             ("agent-registry-sdk — client", "pydantic · cryptography"),
         ],
         "s11_bullets": [
@@ -327,10 +327,10 @@ TEXT: dict[str, dict] = {
         "s12_title": "Where we stand today",
         "s12_kicker": "All four are public, all four are green.",
         "s12_kpis": [
-            ("370", "agent-registry", "control plane,\n6 skipped tests"),
-            ("10", "agent-registry-sdk", "client contract,\ntwo dependencies"),
-            ("44", "agent-runner", "enforcement,\n94% coverage"),
-            ("34", "evalkit", "evidence,\n93% coverage"),
+            ("370", "docket-server", "control plane,\n6 skipped tests"),
+            ("10", "docket-sdk", "client contract,\ntwo dependencies"),
+            ("44", "docket-runner", "enforcement,\n94% coverage"),
+            ("34", "docket-evalkit", "evidence,\n93% coverage"),
         ],
         "s12_line": "458 tests · four CI pipelines · the registry image builds and passes a smoke "
         "test in Docker",
