@@ -22,9 +22,10 @@ the package split, and the honest limits.
 - `out/agentic-governance-{tr,en}.pdf|pptx` — the 14-slide deck, linked from the page
 - `deck/build.py`, `deck/diagrams.py` — the slide sources (python-pptx + PIL)
 
-Every number on the page comes from the repos: `agent-registry` 370 tests (+6 skipped),
-`agent-registry-sdk` 10, `agent-runner` 44 (94% coverage), `evalkit` 34 (93% coverage) — 458 in
-total, four green CI pipelines. Every terminal block is a real run, not an illustration.
+Every number on the page comes from the repos, measured with the same commands the page shows:
+`docket-server` 365 tests (+6 skipped, 93% coverage), `docket-sdk` 10, `docket-runner` 44 (94%),
+`docket-evalkit` 34 (92%) — 453 in total, four green CI pipelines. The GitHub repositories keep
+their old names; the distributions are `docket-*`. Every terminal block is a real run, not an illustration.
 
 ## Documented responses are checked against the code
 

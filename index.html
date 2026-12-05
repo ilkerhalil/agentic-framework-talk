@@ -53,7 +53,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">458 test</span>
+        <span class="chip">453 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -118,7 +118,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, sekiz kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">370 test</div>
+          <div class="meta">365 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -133,7 +133,7 @@
         <div class="card">
           <h4>docket-evalkit</h4>
           <p>Kanıt üretimi. Dataset hash'i, harness sürümü, regresyon kapısı.</p>
-          <div class="meta">34 test · %93 kapsam</div>
+          <div class="meta">34 test · %92 kapsam</div>
         </div>
       </div>
     </section>
@@ -254,7 +254,7 @@
       --eval-result examples/claim-triage.eval.json
 
 [PASS] manifest_schema  claim-triage@2.3.1
-[PASS] eval_evidence    300 cases · sha256:7b1e4c9a2f8d35… · evalkit-1.3.0 · unsigned, not required
+[PASS] eval_evidence    300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.0 · unsigned, not required
 [PASS] eval             0.947 ≥ 0.920
 [PASS] data_scopes      all scopes allowed
 [PASS] team             on-call: hasar-nobet
@@ -442,10 +442,10 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td>docket-server</td><td>Kontrol düzlemi, API, denetim defteri</td><td>370 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>docket-server</td><td>Kontrol düzlemi, API, denetim defteri</td><td>365 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td>docket-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td>docket-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>44 · %94</td><td class="muted">sdk + httpx</td></tr>
-          <tr><td>docket-evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %93</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
 
@@ -496,7 +496,7 @@ success_rate delta -0.2500
 <pre># kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 370 passed, 6 skipped
+uv run pytest                       # 365 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -514,7 +514,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 370 + 10 + 44 + 34 = 458 test.
+          repolardan ölçüldü: 365 + 10 + 44 + 34 = 453 test.
         </p>
       </div>
     </section>
