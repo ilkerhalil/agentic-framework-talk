@@ -23,8 +23,8 @@ the package split, and the honest limits.
 - `deck/build.py`, `deck/diagrams.py` — the slide sources (python-pptx + PIL)
 
 Every number on the page comes from the repos, measured with the same commands the page shows:
-`docket-server` 365 tests (+6 skipped, 93% coverage), `docket-sdk` 10, `docket-runner` 44 (94%),
-`docket-evalkit` 34 (92%) — 453 in total, four green CI pipelines. The GitHub repositories keep
+`docket-server` 382 tests (+6 skipped, 93% coverage), `docket-sdk` 16, `docket-runner` 47 (94%),
+`docket-evalkit` 34 (92%) — 479 in total, four green CI pipelines. The GitHub repositories keep
 their old names; the distributions are `docket-*`. Every terminal block is a real run, not an illustration.
 
 ## Documented responses are checked against the code

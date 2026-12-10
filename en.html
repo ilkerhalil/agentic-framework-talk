@@ -53,7 +53,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">453 tests</span>
+        <span class="chip">479 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -118,17 +118,17 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">365 tests</div>
+          <div class="meta">382 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
           <p>The client contract. One function builds the signed body; pydantic + cryptography.</p>
-          <div class="meta">10 tests</div>
+          <div class="meta">16 tests</div>
         </div>
         <div class="card">
           <h4>docket-runner</h4>
           <p>Data plane. Resolves, takes a grant, checks every call, reports the outcome.</p>
-          <div class="meta">44 tests · 94% coverage</div>
+          <div class="meta">47 tests · 94% coverage</div>
         </div>
         <div class="card">
           <h4>docket-evalkit</h4>
@@ -445,7 +445,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>365 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>382 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td>docket-sdk</td><td>Client contract, signing, grants</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td>docket-runner</td><td>Enforcement, MCP lock, journal</td><td>44 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td>docket-evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
@@ -499,7 +499,7 @@ success_rate delta -0.2500
 <pre># control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 365 passed, 6 skipped
+uv run pytest                       # 382 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -517,7 +517,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 365 + 10 + 44 + 34 = 453.
+          repos: 382 + 16 + 47 + 34 = 479.
         </p>
       </div>
     </section>
