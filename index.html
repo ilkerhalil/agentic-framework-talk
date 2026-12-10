@@ -315,7 +315,18 @@ RESULT: FAIL</pre>
         <li>Grant'ın kapsamadığı scope: <strong>çağrılmaz</strong>.</li>
         <li>Fiyatı bilinmeyen model: <strong>çalışma yok</strong> — sessizce tahmin edilmez.</li>
         <li>Onaylı şemadan sapan MCP aracı: <strong>hiçbir araç verilmez</strong>.</li>
+        <li>Ajan donduruldu: <strong>bir sonraki adımda durur</strong> — ölçülen 1.6 s.</li>
       </ul>
+
+      <p>
+        Durdurma da bir sözleşme. <code>docket freeze</code> ajanı işaretler, <code>resolve</code>
+        <code>423 agent_frozen</code> döner ve koşan süreç revocation imlecini her model/araç
+        çağrısından önce okur: üç ölçümde <strong>1592, 1589, 1593 ms</strong>, adım süresi 200 ms,
+        üst sınır SDK'nın 2 s'lik önbellek TTL'i — grant ömrü değil. Abort
+        <code>outcome=aborted / error_code=agent_frozen</code> olarak attest edilir ve eval vakası
+        olamaz. Reddin sebebi de kayıtlıdır: her ret bir <code>decision_id</code> döner,
+        <code>docket explain</code> aktörü, alanı ve kodu gösterir.
+      </p>
     </section>
 
     <section id="mcp">

@@ -315,7 +315,19 @@ RESULT: FAIL</pre>
         <li>A scope the grant does not cover: <strong>not called</strong>.</li>
         <li>A model with no known price: <strong>no run</strong> — the price is not guessed.</li>
         <li>An MCP tool whose schema drifted: <strong>no tools at all</strong>.</li>
+        <li>A frozen agent: <strong>stops on its next step</strong> — measured 1.6 s.</li>
       </ul>
+
+      <p>
+        Stopping is a contract too. <code>docket freeze</code> marks the agent, <code>resolve</code>
+        returns <code>423 agent_frozen</code>, and the running process reads the revocation cursor
+        before every model and tool call: <strong>1592, 1589 and 1593 ms</strong> across three runs,
+        200 ms per step, bounded by the SDK's 2 s cache TTL rather than the grant lifetime. The abort
+        is attested as <code>outcome=aborted / error_code=agent_frozen</code> and can never become an
+        eval case. Refusals carry their reason too: every rejection returns a
+        <code>decision_id</code> and <code>docket explain</code> prints the actor, the field and the
+        code.
+      </p>
     </section>
 
     <section id="mcp">
