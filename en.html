@@ -66,6 +66,108 @@
       </div>
     </div>
 
+    <section id="why">
+      <h2><span class="num">01</span>Why</h2>
+      <p>
+        A registry usually answers “which agents exist”. That is not the question production asks.
+        Six months in, someone asks this — and the answer lives in a wiki page:
+      </p>
+      <ol>
+        <li>Which version is running in production right now?</li>
+        <li>What can that version reach — which tools, which data scopes?</li>
+        <li>Who owns it, and who approved the version that is live?</li>
+        <li>Can we prove what was live on the day of the incident?</li>
+        <li>If we decide at 03:00 that it must stop, how long until it actually stops?</li>
+      </ol>
+      <p>
+        Nothing was broken that day. The agent was running fine. What was broken is that the answer
+        had no power over the process: the wrong version keeps running because nothing stops it.
+      </p>
+      <blockquote>
+        <p>Agent sprawl is not a documentation problem. It is a runtime problem.</p>
+      </blockquote>
+      <p>The answers teams try first, and exactly where each one stops:</p>
+      <table class="table">
+        <thead>
+          <tr><th>The usual answer</th><th>What it genuinely gives you</th><th>Where it stops</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A wiki page / spreadsheet</td>
+            <td>A snapshot of intent</td>
+            <td>Wrong the moment someone deploys a hotfix — and <em>confidently</em> wrong. Cannot
+              stop a process.</td>
+          </tr>
+          <tr>
+            <td>Naming + <code>CODEOWNERS</code></td>
+            <td>Ownership in Git</td>
+            <td>Ownership is not permission: it says who to ask, not what the process may reach.</td>
+          </tr>
+          <tr>
+            <td>API gateway / service mesh</td>
+            <td>In-flight enforcement (mTLS, allow-lists, rate limits)</td>
+            <td>Decides per call, not per version; by the time it sees traffic the agent already
+              started.</td>
+          </tr>
+          <tr>
+            <td>Observability + alerts</td>
+            <td>Traces, cost, dashboards</td>
+            <td>Reports that a retired version is serving traffic; does not refuse it.</td>
+          </tr>
+          <tr>
+            <td>“We review every PR”</td>
+            <td>Human judgement</td>
+            <td>Does not survive hand-edited config in a deploy pipeline, and produces no
+              machine-checkable evidence.</td>
+          </tr>
+          <tr>
+            <td>MLflow / model registry</td>
+            <td>Model metrics and artifacts</td>
+            <td>No agent identity, tool scope, permission sets or retirement semantics.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        All of them fail at the same joint: nothing binds <strong>(a) what the code is, (b) what it
+        may reach, (c) the evidence it was checked, and (d) the running process</strong> — with a
+        mechanism that makes disagreement impossible rather than impolite.
+      </p>
+      <p>Three breakages come from that same joint, which is why there are three contracts:</p>
+      <ul>
+        <li>
+          <strong>The copied contract.</strong> Every team verifies the manifest in its own code. The
+          rule looks identical, but every copy drifts; the first copy to drift sits where nobody looks.
+        </li>
+        <li>
+          <strong>Eval without evidence.</strong> An eval result is a file: copied, edited, then
+          presented as “proof”. Without the dataset and harness version it was measured with, nobody
+          can verify it.
+        </li>
+        <li>
+          <strong>Invisible execution.</strong> Which version, which tools, at what cost stays in
+          scattered logs; when the invoice arrives, nobody can produce the total.
+        </li>
+      </ul>
+      <p>
+        <strong>When not to use it:</strong> fewer than ~3 agents and one team; you do not control the
+        runtime (the agent runs inside a vendor's SaaS); you will not produce eval evidence; or you
+        need sub-second per-call authorisation. In those cases a manifest plus code review is the
+        proportionate answer.
+      </p>
+      <p>
+        <strong>What it costs:</strong> one service + Postgres, ~40 lines of manifest per agent, an
+        eval suite that produces evidence, one step in your delivery flow (<code>promote</code>), and
+        someone on call for the registry. The full argument, the cost breakdown and the “how you would
+        know it failed” list:
+        <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/why-docket.md">docs/why-docket.md</a>.
+      </p>
+      <blockquote>
+        <p>
+          That is why the registry is not a catalogue: it is the runtime's single source of truth and
+          its audit ledger.
+        </p>
+      </blockquote>
+    </section>
     <section id="neden">
       <h2><span class="num">01</span>Why</h2>
       <p>

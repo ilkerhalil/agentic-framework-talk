@@ -70,6 +70,108 @@
       <h2><span class="num">01</span>Neden</h2>
       <p>
         Bir kayıt defteri genelde “hangi ajanlar var” sorusunu cevaplar. Üretimde sorulan soru bu
+        değil. Altı ay sonra biri şunu soruyor ve cevap wiki sayfasında duruyor:
+      </p>
+      <ol>
+        <li>Şu an üretimde hangi sürüm çalışıyor?</li>
+        <li>O sürüm neye erişebiliyor — hangi araçlar, hangi veri kapsamları?</li>
+        <li>Sahibi kim, canlıya çıkmasını kim onayladı?</li>
+        <li>Olay günü neyin çalıştığını kanıtlayabilir miyiz?</li>
+        <li>Saat 03:00'te “dursun” dersek, gerçekten kaç saniyede durur?</li>
+      </ol>
+      <p>
+        O gün hiçbir şey bozulmadı. Ajan düzgün çalışıyordu. Bozulan şey, cevabın süreç üzerinde
+        hiçbir yetkisi olmaması: yanlış sürüm çalışmaya devam ediyor, çünkü onu durduran bir şey yok.
+      </p>
+      <blockquote>
+        <p>Ajan çoğalması bir dokümantasyon sorunu değil. Bir çalışma zamanı sorunu.</p>
+      </blockquote>
+      <p>Ekiplerin önce denediği cevaplar ve her birinin tam olarak nerede durduğu:</p>
+      <table class="table">
+        <thead>
+          <tr><th>Alışılmış cevap</th><th>Gerçekten ne veriyor</th><th>Nerede duruyor</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wiki sayfası / tablo</td>
+            <td>Niyetin fotoğrafı</td>
+            <td>Biri acil düzeltme deploy ettiği an yanlış — üstelik <em>kendinden emin</em> yanlış.
+              Süreci durduramaz.</td>
+          </tr>
+          <tr>
+            <td>İsim kuralı + <code>CODEOWNERS</code></td>
+            <td>Git üzerinde sahiplik</td>
+            <td>Sahiplik izin değildir: kime sorulacağını söyler, sürecin neye eriştiğini değil.</td>
+          </tr>
+          <tr>
+            <td>API gateway / service mesh</td>
+            <td>Uçuştaki zorlama (mTLS, allow-list, hız limiti)</td>
+            <td>Çağrı başına karar verir, sürüm başına değil; trafiği gördüğünde ajan çoktan başlamış
+              olur.</td>
+          </tr>
+          <tr>
+            <td>Gözlemlenebilirlik + alarm</td>
+            <td>Trace, maliyet, pano</td>
+            <td>Emekli sürümün trafik aldığını <em>bildirir</em>; onu reddetmez.</td>
+          </tr>
+          <tr>
+            <td>“Her PR'ı biz inceliyoruz”</td>
+            <td>İnsan muhakemesi</td>
+            <td>Deploy hattında elle düzenlenen config'i yakalamaz; makinenin kontrol edebileceği
+              kanıt üretmez.</td>
+          </tr>
+          <tr>
+            <td>MLflow / model registry</td>
+            <td>Model metrikleri ve artefaktlar</td>
+            <td>Ajan kimliği, araç kapsamı, izin kümesi ve emeklilik semantiği yok.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Hepsi aynı eklemde kırılıyor: <strong>(a) kodun ne olduğunu, (b) neye erişebildiğini,
+        (c) kontrol edildiğine dair kanıtı ve (d) çalışan süreci</strong> birbirine bağlayan bir
+        artefakt yok — ve bu bağ, itirazı nezaketsiz değil imkânsız kılan bir mekanizmayla kurulmalı.
+      </p>
+      <p>Aynı yerden gelen üç kırılma, bu yüzden üç sözleşmeye karşılık geliyor:</p>
+      <ul>
+        <li>
+          <strong>Kopyalanan sözleşme.</strong> Her ekip manifesti kendi kodunda doğrular. Kural
+          aynı görünse de kopya sayısı kadar sapma üretir; ilk sapan kopya kimsenin görmediği yerde
+          olur.
+        </li>
+        <li>
+          <strong>Kanıtsız eval.</strong> Eval sonucu bir dosyadır: kopyalanır, düzenlenir, sonra
+          “kanıt” diye sunulur. Hangi veriyle, hangi harness sürümüyle ölçüldüğü yazmıyorsa
+          doğrulanamaz.
+        </li>
+        <li>
+          <strong>Görünmeyen çalışma.</strong> Ajanın hangi sürümle, hangi araçlarla ve kaça
+          çalıştığı dağınık loglarda kalır; fatura geldiğinde kimse toplamı çıkaramaz.
+        </li>
+      </ul>
+      <p>
+        <strong>Ne zaman kullanmamalısın:</strong> üçten az ajan ve tek ekip; çalışma zamanı senin
+        kontrolünde değilse (ajan bir SaaS'ın içinde koşuyorsa); eval kanıtı üretmeyeceksen; ya da
+        çağrı başına milisaniye altı yetkilendirme gerekiyorsa. Bu durumlarda manifest + kod
+        incelemesi ölçülü cevaptır.
+      </p>
+      <p>
+        <strong>Maliyeti:</strong> bir servis + Postgres, ajan başına ~40 satır manifest, kanıt
+        üreten bir eval paketi, teslim akışında bir adım (<code>promote</code>) ve registry için
+        nöbetçi. Tam gerekçe, maliyet hesabı ve “başarısız olduğunu nasıl anlarsın” listesi:
+        <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/why-docket.md">docs/why-docket.md</a>.
+      </p>
+      <blockquote>
+        <p>
+          Bu yüzden registry bir katalog değil: çalışma zamanının tek doğruluk kaynağı ve denetim
+          defteri.
+        </p>
+      </blockquote>
+    </section>
+    <section id="neden">
+      <h2><span class="num">01</span>Neden</h2>
+      <p>
+        Bir kayıt defteri genelde “hangi ajanlar var” sorusunu cevaplar. Üretimde sorulan soru bu
         değil. Üretimde sorulan soru şu: <em>şu an çalışan sürüm gerçekten onaylanmış sürüm mü,
         elindeki araçlar onaylı mı, ve bunu kim imzaladı?</em>
       </p>
