@@ -162,6 +162,14 @@
         nöbetçi. Tam gerekçe, maliyet hesabı ve “başarısız olduğunu nasıl anlarsın” listesi:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/why-docket.md">docs/why-docket.md</a>.
       </p>
+      <p>
+        <strong>Milisaniye cinsinden maliyeti:</strong> tek işçi ve aynı makinedeki Postgres ile
+        ölçüldü — bir <code>resolve</code> tek çağıranda 27 ms medyan, <strong>p95 100 ms altında
+        ~75 istek/saniyeye</strong> kadar; sekiz kapı kontrolü <strong>0,058 ms</strong>; şeffaflık
+        kökü yaprak başına <strong>22 µs</strong> (20.000 yaprakta 454 ms), çünkü her istekte baştan
+        hesaplanıyor. Sayılar, makine ve üç ölçüm betiği:
+        <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
+      </p>
       <blockquote>
         <p>
           Bu yüzden registry bir katalog değil: çalışma zamanının tek doğruluk kaynağı ve denetim

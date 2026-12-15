@@ -162,6 +162,15 @@
         know it failed” list:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/why-docket.md">docs/why-docket.md</a>.
       </p>
+      <p>
+        <strong>What it costs in milliseconds:</strong> measured on one worker with Postgres on the
+        same host — a <code>resolve</code> is 27 ms median at one caller and holds <strong>p95 under
+        100 ms up to ~75 requests/second</strong>; the eight gate checks take
+        <strong>0.058 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
+        (454 ms at 20,000 leaves) because it is recomputed on every request. The numbers, the machine
+        and the three scripts:
+        <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
+      </p>
       <blockquote>
         <p>
           That is why the registry is not a catalogue: it is the runtime's single source of truth and
