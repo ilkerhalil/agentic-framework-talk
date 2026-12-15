@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="docket">
 <meta property="og:title" content="A registry for agents — docket">
-<meta property="og:description" content="docket: signed manifests, eight checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
+<meta property="og:description" content="docket: signed manifests, nine checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
 <meta property="og:url" content="https://ilkerhalil.github.io/agentic-framework-talk/en.html">
 <meta property="og:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A registry for agents — docket">
-<meta name="twitter:description" content="docket: signed manifests, eight checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
+<meta name="twitter:description" content="docket: signed manifests, nine checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
 <meta name="twitter:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-en.png">
 <link rel="alternate" hreflang="tr" href="https://ilkerhalil.github.io/agentic-framework-talk/">
 <link rel="alternate" hreflang="en" href="https://ilkerhalil.github.io/agentic-framework-talk/en.html">
@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">539 tests</span>
+        <span class="chip">551 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -182,8 +182,8 @@
       <p>
         <strong>What it costs in milliseconds:</strong> measured on one worker with Postgres on the
         same host — a <code>resolve</code> is 27 ms median at one caller and holds <strong>p95 under
-        100 ms up to ~75 requests/second</strong>; the eight gate checks take
-        <strong>0.058 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
+        100 ms up to ~75 requests/second</strong>; the nine gate checks take
+        <strong>0.062 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
         (454 ms at 20,000 leaves) because it is recomputed on every request. The numbers, the machine
         and the three scripts:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -246,8 +246,8 @@
       <div class="cards">
         <div class="card">
           <h4>docket-server</h4>
-          <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">440 tests</div>
+          <p>Control plane. Manifests, nine gates, catalogs, append-only audit ledger.</p>
+          <div class="meta">452 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -396,6 +396,7 @@
 [PASS] data_scopes      all scopes allowed
 [PASS] team             on-call: hasar-nobet
 [PASS] tools            all tools registered
+[PASS] tool_scopes      3 tools within 3 declared scopes
 [PASS] models           all models registered
 [PASS] scope_conflict   no conflict
 
@@ -419,6 +420,7 @@ RESULT: FAIL</pre>
           <tr><td>data_scopes</td><td>Are the requested scopes open to this team?</td></tr>
           <tr><td>team</td><td>Is there an owning team and an on-call rotation?</td></tr>
           <tr><td>tools</td><td>Is every tool in the catalog and approved?</td></tr>
+          <tr><td>tool_scopes</td><td>Do the scopes a tool demands fit inside the manifest's declared scopes?</td></tr>
           <tr><td>models</td><td>Is the model known, with a price?</td></tr>
           <tr><td>scope_conflict</td><td>Do the scopes cancel each other out?</td></tr>
         </tbody>
@@ -593,7 +595,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>440 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>452 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>Client contract, signing, grants</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Enforcement, MCP lock, journal</td><td>47 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
@@ -713,7 +715,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # the control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 440 passed, 6 skipped
+uv run pytest                       # 452 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -731,7 +733,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 440 + 18 + 47 + 34 = 539.
+          repos: 452 + 18 + 47 + 34 = 551.
         </p>
       </div>
     </section>

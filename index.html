@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="docket">
 <meta property="og:title" content="Ajanlar için bir kayıt defteri — docket">
-<meta property="og:description" content="docket: imzalı manifest, kapıda sekiz kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
+<meta property="og:description" content="docket: imzalı manifest, kapıda dokuz kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
 <meta property="og:url" content="https://ilkerhalil.github.io/agentic-framework-talk/">
 <meta property="og:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-tr.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ajanlar için bir kayıt defteri — docket">
-<meta name="twitter:description" content="docket: imzalı manifest, kapıda sekiz kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
+<meta name="twitter:description" content="docket: imzalı manifest, kapıda dokuz kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
 <meta name="twitter:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-tr.png">
 <link rel="alternate" hreflang="tr" href="https://ilkerhalil.github.io/agentic-framework-talk/">
 <link rel="alternate" hreflang="en" href="https://ilkerhalil.github.io/agentic-framework-talk/en.html">
@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">539 test</span>
+        <span class="chip">551 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -182,7 +182,7 @@
       <p>
         <strong>Milisaniye cinsinden maliyeti:</strong> tek işçi ve aynı makinedeki Postgres ile
         ölçüldü — bir <code>resolve</code> tek çağıranda 27 ms medyan, <strong>p95 100 ms altında
-        ~75 istek/saniyeye</strong> kadar; sekiz kapı kontrolü <strong>0,058 ms</strong>; şeffaflık
+        ~75 istek/saniyeye</strong> kadar; dokuz kapı kontrolü <strong>0,062 ms</strong>; şeffaflık
         kökü yaprak başına <strong>22 µs</strong> (20.000 yaprakta 454 ms), çünkü her istekte baştan
         hesaplanıyor. Sayılar, makine ve üç ölçüm betiği:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -245,8 +245,8 @@
       <div class="cards">
         <div class="card">
           <h4>docket-server</h4>
-          <p>Kontrol düzlemi. Manifestler, sekiz kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">440 test</div>
+          <p>Kontrol düzlemi. Manifestler, dokuz kapı, kataloglar, append-only denetim defteri.</p>
+          <div class="meta">452 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -394,6 +394,7 @@
 [PASS] data_scopes      all scopes allowed
 [PASS] team             on-call: hasar-nobet
 [PASS] tools            all tools registered
+[PASS] tool_scopes      3 tools within 3 declared scopes
 [PASS] models           all models registered
 [PASS] scope_conflict   no conflict
 
@@ -417,6 +418,7 @@ RESULT: FAIL</pre>
           <tr><td>data_scopes</td><td>İstenen kapsamlar bu ekip için açık mı?</td></tr>
           <tr><td>team</td><td>Sahip ekip ve nöbetçi tanımlı mı?</td></tr>
           <tr><td>tools</td><td>Her araç katalogda ve onaylı mı?</td></tr>
+          <tr><td>tool_scopes</td><td>Araçların istediği yetki, ajanın ilan ettiği kapsamların içinde mi?</td></tr>
           <tr><td>models</td><td>Model ve fiyatı biliniyor mu?</td></tr>
           <tr><td>scope_conflict</td><td>Kapsamlar birbirini iptal ediyor mu?</td></tr>
         </tbody>
@@ -588,7 +590,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>440 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>452 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, jurnal</td><td>47 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
@@ -707,7 +709,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 440 passed, 6 skipped
+uv run pytest                       # 452 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -725,7 +727,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 440 + 18 + 47 + 34 = 539 test.
+          repolardan ölçüldü: 452 + 18 + 47 + 34 = 551 test.
         </p>
       </div>
     </section>
