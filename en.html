@@ -642,10 +642,10 @@ success_rate delta -0.2500
           are out of scope; there is one Postgres today.
         </li>
         <li>
-          <strong>Nothing is on PyPI yet.</strong> <code>docket-server</code>,
-          <code>docket-sdk</code>, <code>docket-runner</code> and <code>docket-evalkit</code> are all
-          free; the wheels build and install into a clean venv. What is missing is the
-          <em>pending publisher</em> on PyPI and the first tag.
+          <strong>Three packages are on PyPI; the server is not.</strong> <code>docket-sdk</code>,
+          <code>docket-runner</code> and <code>docket-evalkit</code> shipped <code>0.1.0</code> and
+          install with <code>pip</code> into a clean venv. <code>docket-server</code> is deliberately
+          not on the index: it needs a database and a signing key, so it runs as an image.
         </li>
         <li>
           <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
