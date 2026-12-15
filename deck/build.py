@@ -169,7 +169,7 @@ TEXT: dict[str, dict] = {
             ("47", "docket-runner", "zorlama,\n%94 kapsam"),
             ("34", "docket-evalkit", "kanıt üretimi,\n%92 kapsam"),
         ],
-        "s12_line": "572 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
+        "s12_line": "577 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
         "geçiyor",
         "s12_mono": "Her repo tek komutla kuruluyor: uv sync && uv run pytest",
         "s13_title": "Dürüst sınırlar",
@@ -332,7 +332,7 @@ TEXT: dict[str, dict] = {
             ("47", "docket-runner", "enforcement,\n94% coverage"),
             ("34", "docket-evalkit", "evidence,\n92% coverage"),
         ],
-        "s12_line": "572 tests · four CI pipelines · the registry image builds and passes a smoke "
+        "s12_line": "577 tests · four CI pipelines · the registry image builds and passes a smoke "
         "test in Docker",
         "s12_mono": "Each repo installs with one command: uv sync && uv run pytest",
         "s13_title": "Honest limits",
