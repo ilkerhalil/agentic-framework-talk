@@ -36,6 +36,7 @@
       <li><a href="#bolgeler">Region failover</a></li>
       <li><a href="#ogrenme">Learning from production</a></li>
       <li><a href="#paketler">Packages</a></li>
+      <li><a href="#ui">The UI</a></li>
       <li><a href="#sinirlar">Limits</a></li>
       <li><a href="#calistir">Run it yourself</a></li>
     </ol>
@@ -53,7 +54,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">507 tests</span>
+        <span class="chip">520 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -220,7 +221,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">408 tests</div>
+          <div class="meta">421 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -566,9 +567,9 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>408 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td>docket-sdk</td><td>Client contract, signing, grants</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
-          <tr><td>docket-runner</td><td>Enforcement, MCP lock, journal</td><td>44 · 94%</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>421 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>docket-sdk</td><td>Client contract, signing, grants</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td>docket-runner</td><td>Enforcement, MCP lock, journal</td><td>47 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td>docket-evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
@@ -580,8 +581,44 @@ success_rate delta -0.2500
       </p>
     </section>
 
+    <section id="ui">
+      <h2><span class="num">12</span>The UI</h2>
+      <p>
+        All of it lives in the API. The four questions someone on call actually asks fit on one
+        page: what exists in this tenant, which version is live, what is frozen, what it costs.
+        That page is <code>/ui</code>, served by the same process — no build step, no dependency,
+        no data of its own.
+      </p>
+      <p>
+        You paste the key; the page keeps it in the tab's <code>sessionStorage</code> and renders
+        nothing the key cannot read. The UI adds no new authority path: the same
+        <code>require_role</code> and <code>require_tenant</code> boundary, the same refusal
+        records.
+      </p>
+
+      <figure>
+        <img src="assets/ui-overview.png" alt="Overview screen: agent list, freeze state, spend, refusals">
+        <figcaption>
+          The overview. Four cards summarise the four questions; the table lists the tenant's
+          agents and whether they are running. Nothing is embedded in the page — when it loads, it
+          asks the API with your key.
+        </figcaption>
+      </figure>
+
+      <p>
+        Read-only by design, with one exception: <strong>freeze / unfreeze</strong>. During an
+        incident the switch belongs where the operator already is, so it lives here too — with the
+        reason stored and audited like any other freeze. It requires a <code>security</code> key.
+      </p>
+      <p>
+        Every refusal, including an attempt from the wrong role, lands in the Refusals screen with
+        its <code>decision_id</code>: "I pressed the button and nothing happened" gets an answer.
+        The same answer exists in a terminal: <code>docket agent acme/claim-triage</code>.
+      </p>
+    </section>
+
     <section id="sinirlar">
-      <h2><span class="num">12</span>Honest limits</h2>
+      <h2><span class="num">13</span>Honest limits</h2>
       <ul>
         <li>
           <strong>No transparency log server.</strong> Consistency proofs exist, but we publish the
@@ -610,7 +647,7 @@ success_rate delta -0.2500
     </section>
 
     <section id="calistir">
-      <h2><span class="num">13</span>Run it yourself</h2>
+      <h2><span class="num">14</span>Run it yourself</h2>
       <p>
         With Postgres on 5433 (docker compose) the whole story is reproducible in twenty seconds.
         The script allocates a fresh version number each time, so it is safe to re-run.
@@ -620,7 +657,7 @@ success_rate delta -0.2500
 <pre># control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 408 passed, 6 skipped
+uv run pytest                       # 421 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -638,7 +675,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 408 + 18 + 47 + 34 = 507.
+          repos: 421 + 18 + 47 + 34 = 520.
         </p>
       </div>
     </section>

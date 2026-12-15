@@ -36,6 +36,7 @@
       <li><a href="#bolgeler">Bölge failover</a></li>
       <li><a href="#ogrenme">Üretimden öğrenme</a></li>
       <li><a href="#paketler">Paketler</a></li>
+      <li><a href="#arayuz">Arayüz</a></li>
       <li><a href="#sinirlar">Sınırlar</a></li>
       <li><a href="#calistir">Kendin çalıştır</a></li>
     </ol>
@@ -53,7 +54,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">507 test</span>
+        <span class="chip">520 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -220,7 +221,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, sekiz kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">408 test</div>
+          <div class="meta">421 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -562,9 +563,9 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td>docket-server</td><td>Kontrol düzlemi, API, denetim defteri</td><td>408 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td>docket-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>10</td><td class="muted">pydantic · cryptography</td></tr>
-          <tr><td>docket-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>44 · %94</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td>docket-server</td><td>Kontrol düzlemi, API, denetim defteri</td><td>421 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td>docket-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td>docket-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>47 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td>docket-evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
@@ -576,8 +577,45 @@ success_rate delta -0.2500
       </p>
     </section>
 
+    <section id="arayuz">
+<h2><span class="num">12</span>Arayüz</h2>
+<p>
+  Bunların hepsi API'de duruyor. Nöbetteki birinin sorduğu dört soru ise tek sayfada:
+  bu kiracıda ne var, hangi sürüm canlı, ne dondurulmuş, ne kadar harcamış. Sayfa
+  <code>/ui</code>'da ve aynı süreç tarafından servis ediliyor — derleme adımı yok,
+  bağımlılık yok, sayfanın kendi verisi yok.
+</p>
+<p>
+  Anahtarı tarayıcıya sen yapıştırıyorsun; sayfa onu sekmenin
+  <code>sessionStorage</code>'ında tutuyor ve o anahtarın okuyabildiğinden fazlasını
+  göstermiyor. Yani arayüz yeni bir yetki yolu açmıyor: aynı <code>require_role</code> ve
+  <code>require_tenant</code> sınırı, aynı red kayıtları.
+</p>
+
+<figure>
+  <img src="assets/ui-overview.png" alt="Genel bakış ekranı: ajan listesi, dondurma durumu, harcama, reddedilen istekler">
+  <figcaption>
+    Genel bakış. Kartlar dört soruyu özetliyor, tablo kiracının ajanlarını ve o an çalışıp
+    çalışmadıklarını gösteriyor. Veri sayfaya gömülmüyor; sayfa açıldığında anahtarınla
+    API'ye soruluyor.
+  </figcaption>
+</figure>
+
+<p>
+  Tasarım gereği salt-okunur, tek istisnayla: <strong>dondur / çöz</strong>. Olay anında
+  şalterin operatörün zaten bulunduğu yerde olması gerekiyor; sebep kaydediliyor ve her
+  dondurma gibi denetime yazılıyor. Bu işlem <code>security</code> anahtarı istiyor.
+</p>
+<p>
+  Yanlış rolden gelen deneme de dahil her ret, Refusals ekranına <code>decision_id</code>'siyle
+  düşüyor — "butona bastım, hiçbir şey olmadı" cümlesinin bir cevabı oluyor. Aynı cevap
+  komut satırında da var: <code>docket agent acme/claim-triage</code>.
+</p>
+    </section>
+
     <section id="sinirlar">
-      <h2><span class="num">12</span>Dürüst sınırlar</h2>
+
+<h2><span class="num">13</span>Dürüst sınırlar</h2>
       <ul>
         <li>
           <strong>Şeffaflık log sunucusu yok.</strong> Tutarlılık kanıtı var, ama kökü biz
@@ -606,7 +644,7 @@ success_rate delta -0.2500
     </section>
 
     <section id="calistir">
-      <h2><span class="num">13</span>Kendin çalıştır</h2>
+      <h2><span class="num">14</span>Kendin çalıştır</h2>
       <p>
         Postgres 5433'te açıkken (docker compose) tüm hikâye yirmi saniyede yeniden üretilir. Betik
         her koşuda yeni bir sürüm numarası üretir; tekrar edilebilir.
@@ -616,7 +654,7 @@ success_rate delta -0.2500
 <pre># kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 408 passed, 6 skipped
+uv run pytest                       # 421 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -634,7 +672,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 408 + 18 + 47 + 34 = 507 test.
+          repolardan ölçüldü: 421 + 18 + 47 + 34 = 520 test.
         </p>
       </div>
     </section>
