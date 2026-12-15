@@ -663,11 +663,18 @@ success_rate delta -0.2500
       <h2><span class="num">14</span>Run it yourself</h2>
       <p>
         With Postgres on 5433 (docker compose) the whole story is reproducible in twenty seconds.
+        If all you have is Docker, <code>docker compose up -d --build</code> brings the app up too:
+        <code>127.0.0.1:8100/ui</code> opens and <code>/healthz</code> answers
+        <code>{"status":"ok"}</code>.
         The script allocates a fresh version number each time, so it is safe to re-run.
       </p>
 
       <div class="code">
-<pre># control plane
+<pre># Docker only: the whole stack, UI included
+cp .env.example .env && sed -i "s|^REGISTRY_SIGNING_KEY=.*|REGISTRY_SIGNING_KEY=$(openssl rand -hex 32)|" .env
+docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok"}
+
+# the control plane
 cd ~/projects/agentic-framework
 uv sync
 uv run pytest                       # 422 passed, 6 skipped

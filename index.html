@@ -659,11 +659,17 @@ success_rate delta -0.2500
       <h2><span class="num">14</span>Kendin çalıştır</h2>
       <p>
         Postgres 5433'te açıkken (docker compose) tüm hikâye yirmi saniyede yeniden üretilir. Betik
-        her koşuda yeni bir sürüm numarası üretir; tekrar edilebilir.
+        her koşuda yeni bir sürüm numarası üretir; tekrar edilebilir. Yalnız Docker varsa
+        <code>docker compose up -d --build</code> app'i de kaldırır: <code>127.0.0.1:8100/ui</code>
+        açılır, <code>/healthz</code> <code>{"status":"ok"}</code> döner.
       </p>
 
       <div class="code">
-<pre># kontrol düzlemi
+<pre># yalnız Docker: arayüz dahil tam yığın
+cp .env.example .env && sed -i "s|^REGISTRY_SIGNING_KEY=.*|REGISTRY_SIGNING_KEY=$(openssl rand -hex 32)|" .env
+docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok"}
+
+# kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
 uv run pytest                       # 422 passed, 6 skipped
