@@ -54,7 +54,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">521 tests</span>
+        <span class="chip">522 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -221,7 +221,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Control plane. Manifests, eight gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">422 tests</div>
+          <div class="meta">423 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -365,7 +365,7 @@
       --eval-result examples/claim-triage.eval.json
 
 [PASS] manifest_schema  claim-triage@2.3.1
-[PASS] eval_evidence    300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.0 · unsigned, not required
+[PASS] eval_evidence    300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.1 · unsigned, not required
 [PASS] eval             0.947 ≥ 0.920
 [PASS] data_scopes      all scopes allowed
 [PASS] team             on-call: hasar-nobet
@@ -567,7 +567,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>422 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>423 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>Client contract, signing, grants</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Enforcement, MCP lock, journal</td><td>47 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
@@ -647,10 +647,11 @@ success_rate delta -0.2500
           are out of scope; there is one Postgres today.
         </li>
         <li>
-          <strong>Three packages are on PyPI; the server is not.</strong> <code>docket-sdk</code>,
-          <code>docket-runner</code> and <code>docket-evalkit</code> shipped <code>0.1.0</code> and
-          install with <code>pip</code> into a clean venv. <code>docket-server</code> is deliberately
-          not on the index: it needs a database and a signing key, so it runs as an image.
+          <strong>All four packages are on PyPI.</strong> <code>docket-sdk</code>,
+          <code>docket-runner</code> and <code>docket-evalkit</code> shipped <code>0.1.1</code>;
+          <code>docket-server</code> joined them at <code>0.2.1</code> — the wheel carries the schema
+          and the catalogs, so <code>pip install docket-server</code> followed by
+          <code>docket init-db</code> works in a clean venv. The image is still what you deploy.
         </li>
         <li>
           <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
@@ -677,7 +678,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # the control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 422 passed, 6 skipped
+uv run pytest                       # 423 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -695,7 +696,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 422 + 18 + 47 + 34 = 521.
+          repos: 423 + 18 + 47 + 34 = 522.
         </p>
       </div>
     </section>
