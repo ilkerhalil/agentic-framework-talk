@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">551 tests</span>
+        <span class="chip">572 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -247,7 +247,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Control plane. Manifests, nine gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">452 tests</div>
+          <div class="meta">473 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -595,7 +595,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>452 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>473 · %91 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>Client contract, signing, grants</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Enforcement, MCP lock, journal</td><td>47 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
@@ -715,7 +715,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # the control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 452 passed, 6 skipped
+uv run pytest                       # 473 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -733,7 +733,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 452 + 18 + 47 + 34 = 551.
+          repos: 473 + 18 + 47 + 34 = 572.
         </p>
       </div>
     </section>
