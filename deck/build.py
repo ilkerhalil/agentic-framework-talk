@@ -166,7 +166,7 @@ TEXT: dict[str, dict] = {
         "s12_kpis": [
             ("481", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
             ("18", "docket-sdk", "istemci sözleşmesi,\nikibağımlılık"),
-            ("47", "docket-runner", "zorlama,\n%94 kapsam"),
+            ("52", "docket-runner", "zorlama,\n%94 kapsam"),
             ("34", "docket-evalkit", "kanıt üretimi,\n%92 kapsam"),
         ],
         "s12_line": "585 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
@@ -330,7 +330,7 @@ TEXT: dict[str, dict] = {
         "s12_kpis": [
             ("481", "docket-server", "control plane,\n6 skipped tests"),
             ("18", "docket-sdk", "client contract,\ntwo dependencies"),
-            ("47", "docket-runner", "enforcement,\n94% coverage"),
+            ("52", "docket-runner", "enforcement,\n94% coverage"),
             ("34", "docket-evalkit", "evidence,\n92% coverage"),
         ],
         "s12_line": "585 tests · four CI pipelines · the registry image builds and passes a smoke "
