@@ -46,7 +46,7 @@
       <li><a href="#mimari">Architecture</a></li>
       <li><a href="#iz">One run, traced</a></li>
       <li><a href="#sozlesmeler">Three contracts</a></li>
-      <li><a href="#kapilar">Eight gates</a></li>
+      <li><a href="#kapilar">Nine gates</a></li>
       <li><a href="#calisma-zamani">Run time</a></li>
       <li><a href="#mcp">MCP approval</a></li>
       <li><a href="#kanit">Evidence</a></li>
@@ -380,7 +380,7 @@
 </section>
 
     <section id="kapilar">
-      <h2><span class="num">05</span>Eight gates</h2>
+      <h2><span class="num">05</span>Nine gates</h2>
       <p>
         A manifest alone does not activate a version. At promotion the server re-runs the gate: the
         client cannot claim it passed.
@@ -475,6 +475,29 @@ RESULT: FAIL</pre>
         approval covers the <strong>schema hash</strong>: in the registry's
         <code>tool_catalog</code> row, and at run time in the <code>mcp.lock.json</code> copy that
         lives in Git.
+      </p>
+
+      <p>
+        Writing the lock is a <em>decision</em>. Saying what you read is <em>evidence</em>, and the
+        runner now does it: before deciding, <code>mcp-lock --registry</code> posts each tool's schema
+        hash, server and fingerprint. A refused lock write still leaves the drift in the registry —
+        what exposes a rug-pull is not the write succeeding but someone having looked.
+      </p>
+
+      <div class="code">
+<pre>$ curl -X POST $REGISTRY/v1/catalogs/tools/kb.search/observations \
+       -d '{"schema_hash":"sha256:31fa4686…","server":"kb-mcp","fingerprint":"stdio:python server.py"}'
+
+{"approved_hash":"sha256:2db58266…","observed_hash":"sha256:31fa4686…","drifted":true}
+  ↳ audit: tool.schema_drift  ·  webhook: tool.schema_drift  ·  catalogue: drift: true</pre>
+      </div>
+
+      <p>
+        The server is an object too: <code>mcp_server</code> (transport, endpoint, fingerprint,
+        status). A tool that names an unregistered server is refused with
+        <code>422 unknown_server</code>; revoking one needs the <code>security</code> role and leaves
+        an audit row. The catalogue screen shows the approved and observed hashes side by side —
+        "nobody looked" and "looked an hour ago, clean" are different states.
       </p>
 
       <div class="code">
@@ -678,6 +701,12 @@ success_rate delta -0.2500
         <li>
           <strong>The Merkle tree is rebuilt on every request.</strong> Correct, but expensive:
           millions of rows need an incremental structure and signed checkpoints.
+        </li>
+        <li>
+          <strong>The MCP server is recorded, not enforced at the gate.</strong> Transport, endpoint
+          and fingerprint are approved and revocable, and a tool naming an unregistered server is
+          refused at write time. But no gate check yet refuses an agent whose tool points at a
+          revoked server — and a schema observation is the runtime's own word about itself.
         </li>
         <li>
           <strong>Region failover is logical.</strong> Data replication and multi-region databases

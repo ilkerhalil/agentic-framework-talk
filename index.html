@@ -46,7 +46,7 @@
       <li><a href="#mimari">Mimari</a></li>
       <li><a href="#iz">Bir koşunun izi</a></li>
       <li><a href="#sozlesmeler">Üç sözleşme</a></li>
-      <li><a href="#kapilar">Sekiz kapı</a></li>
+      <li><a href="#kapilar">Dokuz kapı</a></li>
       <li><a href="#calisma-zamani">Çalışma zamanı</a></li>
       <li><a href="#mcp">MCP onayı</a></li>
       <li><a href="#kanit">Kanıt</a></li>
@@ -378,7 +378,7 @@
 </section>
 
     <section id="kapilar">
-      <h2><span class="num">05</span>Sekiz kapı</h2>
+      <h2><span class="num">05</span>Dokuz kapı</h2>
       <p>
         Bir manifest tek başına sürümü aktifleştirmez. Terfi anında kapıyı sunucu yeniden koşar:
         istemci “geçtim” diyemez.
@@ -488,6 +488,28 @@ live schema hashes to  sha256:31fa4686614f…
         karar registry'de (sahibi, denetim kaydı, iptal ucu var), kopya ise kodla birlikte
         incelenebilsin diye Git'te. Runtime rolü katalogları okuyamaz; veritabanında kalan bir
         kilit incelemede görünmez.
+      </p>
+
+      <p>
+        Kilit yazımı bir <em>karar</em>; ya registry'ye okuduğunu söylemek? O bir <em>kanıt</em>.
+        <code>mcp-lock --registry</code> artık karardan önce her aracın şema hash'ini, sunucusunu ve
+        parmak izini bildiriyor. Kilit reddedilse bile drift kayıtta kalıyor, çünkü rug-pull'ı
+        gösteren şey yazının başarılı olması değil, birinin bakıp gördüğünü söylemesi.
+      </p>
+
+      <div class="code">
+<pre>$ curl -X POST $REGISTRY/v1/catalogs/tools/kb.search/observations \
+       -d '{"schema_hash":"sha256:31fa4686…","server":"kb-mcp","fingerprint":"stdio:python server.py"}'
+
+{"approved_hash":"sha256:2db58266…","observed_hash":"sha256:31fa4686…","drifted":true}
+  ↳ audit: tool.schema_drift  ·  webhook: tool.schema_drift  ·  katalog: drift: true</pre>
+      </div>
+
+      <p>
+        Sunucunun kendisi de bir nesne: <code>mcp_server</code> (transport, uç, parmak izi, durum).
+        Kayıtsız sunucu adı veren bir araç <code>422 unknown_server</code> ile reddedilir; iptal
+        yalnız <code>security</code> rolünde, denetim kaydıyla. Katalog ekranı onaylı ve görülen
+        hash'i yan yana gösteriyor — “kimse bakmadı” ile “bir saat önce baktı, temiz” ayrı haller.
       </p>
     </section>
 
@@ -673,6 +695,12 @@ success_rate delta -0.2500
         <li>
           <strong>Merkle ağacı her istekte baştan kuruluyor.</strong> Bu doğru ama pahalı:
           milyonlarca satırda artımlı yapı ve imzalı checkpoint'ler gerekir.
+        </li>
+        <li>
+          <strong>MCP sunucusu kaydedilir, kapıda zorlanmaz.</strong> Transport, uç ve parmak izi
+          onaylı ve iptal edilebilir; kayıtsız sunucu adı yazma anında reddediliyor. Ama iptal
+          edilmiş bir sunucuya bakan ajanı kapıda düşüren bir kontrol henüz yok — ve şema gözlemi
+          runtime'ın kendi hakkındaki beyanıdır, yalan söyleyen bir süreç yalan söyleyebilir.
         </li>
         <li>
           <strong>Bölge failover'ı mantıksal.</strong> Veri replikasyonu ve çok bölgeli veritabanı

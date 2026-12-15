@@ -66,7 +66,7 @@ TEXT: dict[str, dict] = {
         ],
         "s4_footer": "Üçü de fail-closed: bilinmeyen fiyat → çalışma yok · imzasız manifest → "
         "çalışma yok · onaysız araç ya da drift → hiçbir araç yok.",
-        "s5_title": "Sekiz kapı ve değişmez geçmiş",
+        "s5_title": "Dokuz kapı ve değişmez geçmiş",
         "s5_kicker": "Sunucu, terfi anında kapıyı yeniden koşar; audit satırı silinemez.",
         "s5_lifecycle": "draft  →  validated  →  active  →  deprecated  →  retired          (+ blocked)",
         "s5_bullets": [
@@ -77,7 +77,7 @@ TEXT: dict[str, dict] = {
         "s5_code": [
             "$ docket gate --manifest examples/claim-triage.manifest.yaml \\",
             "      --eval-result examples/claim-triage.eval.json",
-            "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.0",
+            "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.1",
             "[PASS] eval           0.947 ≥ 0.920",
             "RESULT: PASS        (kanıt yoksa: FAIL — “no eval result supplied”)",
         ],
@@ -180,9 +180,10 @@ TEXT: dict[str, dict] = {
             "Merkle ağacı tüm satırlar üzerinden yeniden hesaplanıyor; milyonlarca satırda artımlı "
             "yapı gerekir.",
             "Bölge failover'ı mantıksal: veri replikasyonu ve çok bölgeli DB kapsam dışı.",
-            "PyPI yayını hazır ama bekliyor: trusted publisher tanımı ve v0.1.0 etiketi senin "
-            "elinde.",
-            "MCP onayı katalogda; politika motoru (kim, hangi araç, hangi saatte) ayrı bir iş.",
+            "PyPI'da dört paket var (sdk/runner/evalkit 0.1.1, server 0.2.1); npm paketi hâlâ "
+            "yayımlanmadı — org ve granular token senin elinde.",
+            "MCP sunucusu katalogda bir nesne ama kapıda zorlanmıyor: iptal edilmiş sunucuya bakan "
+            "ajanı düşüren kontrol henüz yok.",
         ],
         "s14_kicker": "TEK CÜMLE",
         "s14_title": "Sözleşmeyi yaz, çalışma\nzamanında zorla, kanıtı imzala.",
@@ -219,7 +220,7 @@ TEXT: dict[str, dict] = {
         ],
         "s4_footer": "All three fail closed: unknown price → no run · unsigned manifest → no run · "
         "unapproved tool or drift → no tools at all.",
-        "s5_title": "Eight gates and a history nobody can edit",
+        "s5_title": "Nine gates and a history nobody can edit",
         "s5_kicker": "The server re-runs the gate at promotion; audit rows cannot be deleted.",
         "s5_lifecycle": "draft  →  validated  →  active  →  deprecated  →  retired          (+ blocked)",
         "s5_bullets": [
@@ -230,7 +231,7 @@ TEXT: dict[str, dict] = {
         "s5_code": [
             "$ docket gate --manifest examples/claim-triage.manifest.yaml \\",
             "      --eval-result examples/claim-triage.eval.json",
-            "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.0",
+            "[PASS] eval_evidence  300 cases · sha256:7b1e4c9a2f8d35… · docket-evalkit-0.1.1",
             "[PASS] eval           0.947 ≥ 0.920",
             "RESULT: PASS        (no evidence: FAIL — “no eval result supplied”)",
         ],
@@ -344,10 +345,10 @@ TEXT: dict[str, dict] = {
             "structure.",
             "Region failover is logical: data replication and multi-region databases are out of "
             "scope.",
-            "PyPI publishing is ready but waiting: the trusted publisher and the v0.1.0 tag are "
-            "yours to set.",
-            "MCP approval lives in the catalog; the policy engine (who, which tool, when) is a "
-            "separate job.",
+            "PyPI has all four packages (sdk/runner/evalkit 0.1.1, server 0.2.1); the npm package "
+            "is still unpublished — the org and a granular token are yours to create.",
+            "The MCP server is an object in the catalogue but not enforced at the gate: nothing yet "
+            "refuses an agent whose tool points at a revoked server.",
         ],
         "s14_kicker": "ONE SENTENCE",
         "s14_title": "Write the contract, enforce it\nat run time, sign the evidence.",
