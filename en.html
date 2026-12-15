@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="docket">
 <meta property="og:title" content="A registry for agents — docket">
-<meta property="og:description" content="docket: signed manifests, nine checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
+<meta property="og:description" content="docket: signed manifests, ten checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
 <meta property="og:url" content="https://ilkerhalil.github.io/agentic-framework-talk/en.html">
 <meta property="og:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A registry for agents — docket">
-<meta name="twitter:description" content="docket: signed manifests, nine checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
+<meta name="twitter:description" content="docket: signed manifests, ten checks at the door, an append-only audit ledger — the registry that proves which agent version is live.">
 <meta name="twitter:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-en.png">
 <link rel="alternate" hreflang="tr" href="https://ilkerhalil.github.io/agentic-framework-talk/">
 <link rel="alternate" hreflang="en" href="https://ilkerhalil.github.io/agentic-framework-talk/en.html">
@@ -46,7 +46,7 @@
       <li><a href="#mimari">Architecture</a></li>
       <li><a href="#iz">One run, traced</a></li>
       <li><a href="#sozlesmeler">Three contracts</a></li>
-      <li><a href="#kapilar">Nine gates</a></li>
+      <li><a href="#kapilar">Ten gates</a></li>
       <li><a href="#calisma-zamani">Run time</a></li>
       <li><a href="#mcp">MCP approval</a></li>
       <li><a href="#kanit">Evidence</a></li>
@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">577 tests</span>
+        <span class="chip">585 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -182,8 +182,8 @@
       <p>
         <strong>What it costs in milliseconds:</strong> measured on one worker with Postgres on the
         same host — a <code>resolve</code> is 27 ms median at one caller and holds <strong>p95 under
-        100 ms up to ~75 requests/second</strong>; the nine gate checks take
-        <strong>0.062 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
+        100 ms up to ~75 requests/second</strong>; the ten gate checks take
+        <strong>0.065 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
         (454 ms at 20,000 leaves) because it is recomputed on every request. The numbers, the machine
         and the three scripts:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -246,8 +246,8 @@
       <div class="cards">
         <div class="card">
           <h4>docket-server</h4>
-          <p>Control plane. Manifests, nine gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">473 tests</div>
+          <p>Control plane. Manifests, ten gates, catalogs, append-only audit ledger.</p>
+          <div class="meta">481 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -380,7 +380,7 @@
 </section>
 
     <section id="kapilar">
-      <h2><span class="num">05</span>Nine gates</h2>
+      <h2><span class="num">05</span>Ten gates</h2>
       <p>
         A manifest alone does not activate a version. At promotion the server re-runs the gate: the
         client cannot claim it passed.
@@ -397,6 +397,7 @@
 [PASS] team             on-call: hasar-nobet
 [PASS] tools            all tools registered
 [PASS] tool_scopes      3 tools within 3 declared scopes
+[PASS] tool_server      no tool names a server
 [PASS] models           all models registered
 [PASS] scope_conflict   no conflict
 
@@ -421,6 +422,7 @@ RESULT: FAIL</pre>
           <tr><td>team</td><td>Is there an owning team and an on-call rotation?</td></tr>
           <tr><td>tools</td><td>Is every tool in the catalog and approved?</td></tr>
           <tr><td>tool_scopes</td><td>Do the scopes a tool demands fit inside the manifest's declared scopes?</td></tr>
+          <tr><td>tool_server</td><td>Is the MCP server that serves the tool registered and still approved?</td></tr>
           <tr><td>models</td><td>Is the model known, with a price?</td></tr>
           <tr><td>scope_conflict</td><td>Do the scopes cancel each other out?</td></tr>
         </tbody>
@@ -703,10 +705,12 @@ success_rate delta -0.2500
           millions of rows need an incremental structure and signed checkpoints.
         </li>
         <li>
-          <strong>The MCP server is recorded, not enforced at the gate.</strong> Transport, endpoint
-          and fingerprint are approved and revocable, and a tool naming an unregistered server is
-          refused at write time. But no gate check yet refuses an agent whose tool points at a
-          revoked server — and a schema observation is the runtime's own word about itself.
+          <strong>The MCP server is enforced at the gate, not in the process.</strong> Transport,
+          endpoint and fingerprint are approved; an unregistered server is refused at write time and a
+          revoked one fails check 7 at promotion. But a gate runs at promotion, not on every call: a
+          version promoted while its server was approved keeps running after the revocation — freezing
+          is what stops it. A re-registered server may present a new fingerprint that nothing compares
+          to the old one, and a schema observation is the runtime's own word about itself.
         </li>
         <li>
           <strong>Region failover is logical.</strong> Data replication and multi-region databases
@@ -744,7 +748,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # the control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 473 passed, 6 skipped
+uv run pytest                       # 481 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -762,7 +766,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 473 + 18 + 52 + 34 = 577.
+          repos: 481 + 18 + 52 + 34 = 585.
         </p>
       </div>
     </section>

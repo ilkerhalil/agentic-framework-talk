@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="docket">
 <meta property="og:title" content="Ajanlar için bir kayıt defteri — docket">
-<meta property="og:description" content="docket: imzalı manifest, kapıda dokuz kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
+<meta property="og:description" content="docket: imzalı manifest, kapıda on kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
 <meta property="og:url" content="https://ilkerhalil.github.io/agentic-framework-talk/">
 <meta property="og:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-tr.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ajanlar için bir kayıt defteri — docket">
-<meta name="twitter:description" content="docket: imzalı manifest, kapıda dokuz kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
+<meta name="twitter:description" content="docket: imzalı manifest, kapıda on kontrol, değiştirilemez denetim defteri. Hangi ajan sürümünün canlıda olduğunu kanıtlayan kayıt defteri.">
 <meta name="twitter:image" content="https://ilkerhalil.github.io/agentic-framework-talk/assets/og-tr.png">
 <link rel="alternate" hreflang="tr" href="https://ilkerhalil.github.io/agentic-framework-talk/">
 <link rel="alternate" hreflang="en" href="https://ilkerhalil.github.io/agentic-framework-talk/en.html">
@@ -46,7 +46,7 @@
       <li><a href="#mimari">Mimari</a></li>
       <li><a href="#iz">Bir koşunun izi</a></li>
       <li><a href="#sozlesmeler">Üç sözleşme</a></li>
-      <li><a href="#kapilar">Dokuz kapı</a></li>
+      <li><a href="#kapilar">On kapı</a></li>
       <li><a href="#calisma-zamani">Çalışma zamanı</a></li>
       <li><a href="#mcp">MCP onayı</a></li>
       <li><a href="#kanit">Kanıt</a></li>
@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">577 test</span>
+        <span class="chip">585 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -182,7 +182,7 @@
       <p>
         <strong>Milisaniye cinsinden maliyeti:</strong> tek işçi ve aynı makinedeki Postgres ile
         ölçüldü — bir <code>resolve</code> tek çağıranda 27 ms medyan, <strong>p95 100 ms altında
-        ~75 istek/saniyeye</strong> kadar; dokuz kapı kontrolü <strong>0,062 ms</strong>; şeffaflık
+        ~75 istek/saniyeye</strong> kadar; on kapı kontrolü <strong>0,065 ms</strong>; şeffaflık
         kökü yaprak başına <strong>22 µs</strong> (20.000 yaprakta 454 ms), çünkü her istekte baştan
         hesaplanıyor. Sayılar, makine ve üç ölçüm betiği:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -245,8 +245,8 @@
       <div class="cards">
         <div class="card">
           <h4>docket-server</h4>
-          <p>Kontrol düzlemi. Manifestler, dokuz kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">473 test</div>
+          <p>Kontrol düzlemi. Manifestler, on kapı, kataloglar, append-only denetim defteri.</p>
+          <div class="meta">481 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -378,7 +378,7 @@
 </section>
 
     <section id="kapilar">
-      <h2><span class="num">05</span>Dokuz kapı</h2>
+      <h2><span class="num">05</span>On kapı</h2>
       <p>
         Bir manifest tek başına sürümü aktifleştirmez. Terfi anında kapıyı sunucu yeniden koşar:
         istemci “geçtim” diyemez.
@@ -395,6 +395,7 @@
 [PASS] team             on-call: hasar-nobet
 [PASS] tools            all tools registered
 [PASS] tool_scopes      3 tools within 3 declared scopes
+[PASS] tool_server      no tool names a server
 [PASS] models           all models registered
 [PASS] scope_conflict   no conflict
 
@@ -419,6 +420,7 @@ RESULT: FAIL</pre>
           <tr><td>team</td><td>Sahip ekip ve nöbetçi tanımlı mı?</td></tr>
           <tr><td>tools</td><td>Her araç katalogda ve onaylı mı?</td></tr>
           <tr><td>tool_scopes</td><td>Araçların istediği yetki, ajanın ilan ettiği kapsamların içinde mi?</td></tr>
+          <tr><td>tool_server</td><td>Aracı sunan MCP sunucusu kayıtlı ve hâlâ onaylı mı?</td></tr>
           <tr><td>models</td><td>Model ve fiyatı biliniyor mu?</td></tr>
           <tr><td>scope_conflict</td><td>Kapsamlar birbirini iptal ediyor mu?</td></tr>
         </tbody>
@@ -697,10 +699,12 @@ success_rate delta -0.2500
           milyonlarca satırda artımlı yapı ve imzalı checkpoint'ler gerekir.
         </li>
         <li>
-          <strong>MCP sunucusu kaydedilir, kapıda zorlanmaz.</strong> Transport, uç ve parmak izi
-          onaylı ve iptal edilebilir; kayıtsız sunucu adı yazma anında reddediliyor. Ama iptal
-          edilmiş bir sunucuya bakan ajanı kapıda düşüren bir kontrol henüz yok — ve şema gözlemi
-          runtime'ın kendi hakkındaki beyanıdır, yalan söyleyen bir süreç yalan söyleyebilir.
+          <strong>MCP sunucusunun kaydı kapıda zorlanıyor, süreçte değil.</strong> Transport, uç ve
+          parmak izi onaylı; kayıtsız sunucu yazma anında, iptal edilmiş sunucu terfide (yedinci
+          kontrol) düşüyor. Kapı terfide koşar, her çağrıda değil: sunucu onaylıyken terfi etmiş bir
+          sürüm iptalden sonra çalışmaya devam eder — onu durduran şey freeze. Yeniden kayıt yeni bir
+          parmak izi sunabilir ve kimse eskisiyle karşılaştırmaz; şema gözlemi de runtime'ın kendi
+          beyanıdır.
         </li>
         <li>
           <strong>Bölge failover'ı mantıksal.</strong> Veri replikasyonu ve çok bölgeli veritabanı
@@ -737,7 +741,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 473 passed, 6 skipped
+uv run pytest                       # 481 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -755,7 +759,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 473 + 18 + 52 + 34 = 577 test.
+          repolardan ölçüldü: 481 + 18 + 52 + 34 = 585 test.
         </p>
       </div>
     </section>

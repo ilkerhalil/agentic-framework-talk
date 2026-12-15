@@ -66,7 +66,7 @@ TEXT: dict[str, dict] = {
         ],
         "s4_footer": "Üçü de fail-closed: bilinmeyen fiyat → çalışma yok · imzasız manifest → "
         "çalışma yok · onaysız araç ya da drift → hiçbir araç yok.",
-        "s5_title": "Dokuz kapı ve değişmez geçmiş",
+        "s5_title": "On kapı ve değişmez geçmiş",
         "s5_kicker": "Sunucu, terfi anında kapıyı yeniden koşar; audit satırı silinemez.",
         "s5_lifecycle": "draft  →  validated  →  active  →  deprecated  →  retired          (+ blocked)",
         "s5_bullets": [
@@ -164,12 +164,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Bugünkü tablo",
         "s12_kicker": "Dördü de public, dördü de yeşil.",
         "s12_kpis": [
-            ("473", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
+            ("481", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
             ("18", "docket-sdk", "istemci sözleşmesi,\nikibağımlılık"),
             ("47", "docket-runner", "zorlama,\n%94 kapsam"),
             ("34", "docket-evalkit", "kanıt üretimi,\n%92 kapsam"),
         ],
-        "s12_line": "577 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
+        "s12_line": "585 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
         "geçiyor",
         "s12_mono": "Her repo tek komutla kuruluyor: uv sync && uv run pytest",
         "s13_title": "Dürüst sınırlar",
@@ -182,8 +182,8 @@ TEXT: dict[str, dict] = {
             "Bölge failover'ı mantıksal: veri replikasyonu ve çok bölgeli DB kapsam dışı.",
             "PyPI'da dört paket var (sdk/runner/evalkit 0.1.1, server 0.2.1); npm paketi hâlâ "
             "yayımlanmadı — org ve granular token senin elinde.",
-            "MCP sunucusu katalogda bir nesne ama kapıda zorlanmıyor: iptal edilmiş sunucuya bakan "
-            "ajanı düşüren kontrol henüz yok.",
+            "MCP sunucusu kayıtlı ve iptal edilebilir; iptal edilmiş sunucu terfide düşer. Kapı "
+            "terfide koşar: onaylıyken terfi etmiş sürüm iptalden sonra çalışmaya devam eder.",
         ],
         "s14_kicker": "TEK CÜMLE",
         "s14_title": "Sözleşmeyi yaz, çalışma\nzamanında zorla, kanıtı imzala.",
@@ -220,7 +220,7 @@ TEXT: dict[str, dict] = {
         ],
         "s4_footer": "All three fail closed: unknown price → no run · unsigned manifest → no run · "
         "unapproved tool or drift → no tools at all.",
-        "s5_title": "Nine gates and a history nobody can edit",
+        "s5_title": "Ten gates and a history nobody can edit",
         "s5_kicker": "The server re-runs the gate at promotion; audit rows cannot be deleted.",
         "s5_lifecycle": "draft  →  validated  →  active  →  deprecated  →  retired          (+ blocked)",
         "s5_bullets": [
@@ -328,12 +328,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Where we stand today",
         "s12_kicker": "All four are public, all four are green.",
         "s12_kpis": [
-            ("473", "docket-server", "control plane,\n6 skipped tests"),
+            ("481", "docket-server", "control plane,\n6 skipped tests"),
             ("18", "docket-sdk", "client contract,\ntwo dependencies"),
             ("47", "docket-runner", "enforcement,\n94% coverage"),
             ("34", "docket-evalkit", "evidence,\n92% coverage"),
         ],
-        "s12_line": "577 tests · four CI pipelines · the registry image builds and passes a smoke "
+        "s12_line": "585 tests · four CI pipelines · the registry image builds and passes a smoke "
         "test in Docker",
         "s12_mono": "Each repo installs with one command: uv sync && uv run pytest",
         "s13_title": "Honest limits",
@@ -347,8 +347,8 @@ TEXT: dict[str, dict] = {
             "scope.",
             "PyPI has all four packages (sdk/runner/evalkit 0.1.1, server 0.2.1); the npm package "
             "is still unpublished — the org and a granular token are yours to create.",
-            "The MCP server is an object in the catalogue but not enforced at the gate: nothing yet "
-            "refuses an agent whose tool points at a revoked server.",
+            "The MCP server is recorded and revocable, and a revoked one fails the gate at promotion. "
+            "A gate runs at promotion: a version promoted under approval keeps running after revocation.",
         ],
         "s14_kicker": "ONE SENTENCE",
         "s14_title": "Write the contract, enforce it\nat run time, sign the evidence.",
