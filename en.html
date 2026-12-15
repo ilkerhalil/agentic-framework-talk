@@ -568,12 +568,17 @@ success_rate delta -0.2500
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
           <tr><td>docket-server</td><td>Control plane, API, audit ledger</td><td>421 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td>docket-sdk</td><td>Client contract, signing, grants</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
-          <tr><td>docket-runner</td><td>Enforcement, MCP lock, journal</td><td>47 · 94%</td><td class="muted">sdk + httpx</td></tr>
-          <tr><td>docket-evalkit</td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>Client contract, signing, grants</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Enforcement, MCP lock, journal</td><td>47 · 94%</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
 
+      <p>
+        All three libraries are on the index:
+        <code>pip install docket-sdk docket-runner docket-evalkit</code>. The server ships as an
+        image, because it needs a database and a signing key.
+      </p>
       <p>
         The split shrank the registry by 1028 lines into shims; old import paths keep working.
         Neither consumer venv has <code>fastapi</code>, <code>psycopg</code> or

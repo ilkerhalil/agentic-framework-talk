@@ -564,12 +564,16 @@ success_rate delta -0.2500
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
           <tr><td>docket-server</td><td>Kontrol düzlemi, API, denetim defteri</td><td>421 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td>docket-sdk</td><td>İstemci sözleşmesi, imza, grant</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
-          <tr><td>docket-runner</td><td>Zorlama, MCP kilidi, jurnal</td><td>47 · %94</td><td class="muted">sdk + httpx</td></tr>
-          <tr><td>docket-evalkit</td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, jurnal</td><td>47 · %94</td><td class="muted">sdk + httpx</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
       </table>
 
+      <p>
+        Üç kütüphane indekste: <code>pip install docket-sdk docket-runner docket-evalkit</code>.
+        Sunucu imajla geliyor, çünkü veritabanı ve imzalama anahtarı istiyor.
+      </p>
       <p>
         Ayrım sırasında registry'de 1028 satır shim'e indi; eski import yolları çalışmaya devam
         ediyor. İki tüketici venv'inde <code>fastapi</code>, <code>psycopg</code> ve
