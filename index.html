@@ -720,6 +720,15 @@ success_rate delta -0.2500
           Üretimde imaj hâlâ tercih edilir.
         </li>
         <li>
+          <strong>npm paketi yayımlanmadı.</strong> TypeScript istemcisi
+          (<code>@agent-registry/sdk</code> <code>0.1.0</code>, sunucu deposunda
+          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>585</code>'in
+          içinde değil, o sayı dört Python paketinin toplamı — ama npm'de yok:
+          <code>registry.npmjs.org/@agent-registry%2Fsdk</code> bugün 404 dönüyor. Yayın, hesap
+          sahibinin org'unu ve granular token'ını gerektiriyor; o yüzden bugün
+          <code>npm install</code> yerine repodan kurulur.
+        </li>
+        <li>
           <strong>Politika motoru ayrı bir iş.</strong> MCP onayı katalogda duruyor; “kim, hangi
           aracı, hangi saatte çağırabilir” sorusu henüz ayrı bir bileşen değil.
         </li>

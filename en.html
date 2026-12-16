@@ -726,6 +726,15 @@ success_rate delta -0.2500
           venv and every surface answers 200. The image is still what you deploy.
         </li>
         <li>
+          <strong>The npm package is unpublished.</strong> The TypeScript client
+          (<code>@agent-registry/sdk</code> <code>0.1.0</code>, under <code>sdk/typescript</code> in
+          the server repo) passes its 13 tests — those are not inside the <code>585</code> above,
+          which sums the four Python packages — but there is no package on npm:
+          <code>registry.npmjs.org/@agent-registry%2Fsdk</code> answers 404 today. Publishing needs
+          the account owner's org and a granular token, so for now it installs from the repo rather
+          than with <code>npm install</code>.
+        </li>
+        <li>
           <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
           “who may call which tool, when” is not yet its own component.
         </li>
