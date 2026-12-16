@@ -180,7 +180,7 @@ TEXT: dict[str, dict] = {
             "Merkle ağacı tüm satırlar üzerinden yeniden hesaplanıyor; milyonlarca satırda artımlı "
             "yapı gerekir.",
             "Bölge failover'ı mantıksal: veri replikasyonu ve çok bölgeli DB kapsam dışı.",
-            "PyPI'da dört paket var (sdk/runner/evalkit 0.1.1, server 0.2.1); npm paketi hâlâ "
+            "PyPI'da dört paket var (sdk/evalkit 0.1.1, runner 0.1.2, server 0.3.0); npm paketi hâlâ "
             "yayımlanmadı — org ve granular token senin elinde.",
             "MCP sunucusu kayıtlı ve iptal edilebilir; iptal edilmiş sunucu terfide düşer. Kapı "
             "terfide koşar: onaylıyken terfi etmiş sürüm iptalden sonra çalışmaya devam eder.",
@@ -345,7 +345,7 @@ TEXT: dict[str, dict] = {
             "structure.",
             "Region failover is logical: data replication and multi-region databases are out of "
             "scope.",
-            "PyPI has all four packages (sdk/runner/evalkit 0.1.1, server 0.2.1); the npm package "
+            "PyPI has all four packages (sdk/evalkit 0.1.1, runner 0.1.2, server 0.3.0); the npm package "
             "is still unpublished — the org and a granular token are yours to create.",
             "The MCP server is recorded and revocable, and a revoked one fails the gate at promotion. "
             "A gate runs at promotion: a version promoted under approval keeps running after revocation.",

@@ -711,11 +711,13 @@ success_rate delta -0.2500
           kapsam dışı; şu an tek Postgres var.
         </li>
         <li>
-          <strong>PyPI'da dört paket var.</strong> <code>docket-sdk</code>,
-          <code>docket-runner</code> ve <code>docket-evalkit</code> <code>0.1.1</code> olarak
-          yayımlandı; <code>docket-server</code> da <code>0.2.1</code> ile indekste — şema ve
-          kataloglar tekerleğin içinde, temiz bir venv'de <code>pip install docket-server</code> +
-          <code>docket init-db</code> çalışıyor. Üretimde imaj hâlâ tercih edilir.
+          <strong>PyPI'da dört paket var.</strong> <code>docket-sdk</code> ve
+          <code>docket-evalkit</code> <code>0.1.1</code>, <code>docket-runner</code>
+          <code>0.1.2</code> (gözlem bildirimi), <code>docket-server</code> <code>0.3.0</code>
+          — bu son tekerlek MCP turunu ilk kez taşıyor: sunucu kataloğu, gözlem ucu, onuncu
+          kontrol. Temiz bir venv'de <code>pip install docket-server==0.3.0</code> +
+          <code>docket init-db</code> + <code>docket serve</code> çalışıyor, uçlar 200 dönüyor.
+          Üretimde imaj hâlâ tercih edilir.
         </li>
         <li>
           <strong>Politika motoru ayrı bir iş.</strong> MCP onayı katalogda duruyor; “kim, hangi

@@ -717,11 +717,13 @@ success_rate delta -0.2500
           are out of scope; there is one Postgres today.
         </li>
         <li>
-          <strong>All four packages are on PyPI.</strong> <code>docket-sdk</code>,
-          <code>docket-runner</code> and <code>docket-evalkit</code> shipped <code>0.1.1</code>;
-          <code>docket-server</code> joined them at <code>0.2.1</code> — the wheel carries the schema
-          and the catalogs, so <code>pip install docket-server</code> followed by
-          <code>docket init-db</code> works in a clean venv. The image is still what you deploy.
+          <strong>All four packages are on PyPI.</strong> <code>docket-sdk</code> and
+          <code>docket-evalkit</code> at <code>0.1.1</code>, <code>docket-runner</code> at
+          <code>0.1.2</code> (schema observation reporting), <code>docket-server</code> at
+          <code>0.3.0</code> — the first wheel that carries the MCP round: server catalogue,
+          observations endpoint, the tenth check. <code>pip install docket-server==0.3.0</code>
+          followed by <code>docket init-db</code> and <code>docket serve</code> works in a clean
+          venv and every surface answers 200. The image is still what you deploy.
         </li>
         <li>
           <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
