@@ -46,7 +46,7 @@
       <li><a href="#mimari">Mimari</a></li>
       <li><a href="#iz">Bir koşunun izi</a></li>
       <li><a href="#sozlesmeler">Üç sözleşme</a></li>
-      <li><a href="#kapilar">On kapı</a></li>
+      <li><a href="#kapilar">On iki kapı</a></li>
       <li><a href="#calisma-zamani">Çalışma zamanı</a></li>
       <li><a href="#mcp">MCP onayı</a></li>
       <li><a href="#kanit">Kanıt</a></li>
@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">585 test</span>
+        <span class="chip">608 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -182,7 +182,7 @@
       <p>
         <strong>Milisaniye cinsinden maliyeti:</strong> tek işçi ve aynı makinedeki Postgres ile
         ölçüldü — bir <code>resolve</code> tek çağıranda 27 ms medyan, <strong>p95 100 ms altında
-        ~75 istek/saniyeye</strong> kadar; on kapı kontrolü <strong>0,065 ms</strong>; şeffaflık
+        ~75 istek/saniyeye</strong> kadar; on iki kapı kontrolü <strong>0,071 ms</strong>; şeffaflık
         kökü yaprak başına <strong>22 µs</strong> (20.000 yaprakta 454 ms), çünkü her istekte baştan
         hesaplanıyor. Sayılar, makine ve üç ölçüm betiği:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -245,8 +245,8 @@
       <div class="cards">
         <div class="card">
           <h4>docket-server</h4>
-          <p>Kontrol düzlemi. Manifestler, on kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">481 test</div>
+          <p>Kontrol düzlemi. Manifestler, on iki kapı, kataloglar, append-only denetim defteri.</p>
+          <div class="meta">501 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -378,7 +378,7 @@
 </section>
 
     <section id="kapilar">
-      <h2><span class="num">05</span>On kapı</h2>
+      <h2><span class="num">05</span>On iki kapı</h2>
       <p>
         Bir manifest tek başına sürümü aktifleştirmez. Terfi anında kapıyı sunucu yeniden koşar:
         istemci “geçtim” diyemez.
@@ -396,6 +396,8 @@
 [PASS] tools            all tools registered
 [PASS] tool_scopes      3 tools within 3 declared scopes
 [PASS] tool_server      no tool names a server
+[PASS] skills           all skills registered
+[PASS] skill_scopes     2 skills within 3 declared scopes
 [PASS] models           all models registered
 [PASS] scope_conflict   no conflict
 
@@ -421,6 +423,8 @@ RESULT: FAIL</pre>
           <tr><td>tools</td><td>Her araç katalogda ve onaylı mı?</td></tr>
           <tr><td>tool_scopes</td><td>Araçların istediği yetki, ajanın ilan ettiği kapsamların içinde mi?</td></tr>
           <tr><td>tool_server</td><td>Aracı sunan MCP sunucusu kayıtlı ve hâlâ onaylı mı?</td></tr>
+          <tr><td>skills</td><td>İlan edilen her beceri beceri kataloğunda var mı?</td></tr>
+          <tr><td>skill_scopes</td><td>Becerinin istediği kapsam manifestin ilan ettiği kapsamların içinde mi?</td></tr>
           <tr><td>models</td><td>Model ve fiyatı biliniyor mu?</td></tr>
           <tr><td>scope_conflict</td><td>Kapsamlar birbirini iptal ediyor mu?</td></tr>
         </tbody>
@@ -614,8 +618,8 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>481 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>18</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>501 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>21</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, jurnal</td><td>52 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
@@ -711,18 +715,18 @@ success_rate delta -0.2500
           kapsam dışı; şu an tek Postgres var.
         </li>
         <li>
-          <strong>PyPI'da dört paket var.</strong> <code>docket-sdk</code> ve
-          <code>docket-evalkit</code> <code>0.1.1</code>, <code>docket-runner</code>
-          <code>0.1.2</code> (gözlem bildirimi), <code>docket-server</code> <code>0.3.0</code>
-          — bu son tekerlek MCP turunu ilk kez taşıyor: sunucu kataloğu, gözlem ucu, onuncu
-          kontrol. Temiz bir venv'de <code>pip install docket-server==0.3.0</code> +
-          <code>docket init-db</code> + <code>docket serve</code> çalışıyor, uçlar 200 dönüyor.
-          Üretimde imaj hâlâ tercih edilir.
+          <strong>PyPI'da dört paket var.</strong> <code>docket-evalkit</code> <code>0.1.1</code>,
+          <code>docket-sdk</code> <code>0.1.2</code> (manifestte <code>skills</code>),
+          <code>docket-runner</code> <code>0.1.2</code>, <code>docket-server</code>
+          <code>0.4.0</code> — beceri kataloğu, iki yeni kapı kontrolü, 21 migration. Temiz bir
+          venv'de <code>pip install docket-server==0.4.0</code> + <code>docket init-db</code> +
+          <code>docket serve</code> çalışıyor; <code>PUT /v1/catalogs/skills/{name}</code> 200,
+          ad biçimi bozuksa 422 <code>invalid_skill_name</code>. Üretimde imaj hâlâ tercih edilir.
         </li>
         <li>
           <strong>npm paketi yayımlanmadı.</strong> TypeScript istemcisi
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, sunucu deposunda
-          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>585</code>'in
+          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>608</code>'in
           içinde değil, o sayı dört Python paketinin toplamı — ama npm'de yok:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> bugün 404 dönüyor. Yayın, hesap
           sahibinin org'unu ve granular token'ını gerektiriyor; o yüzden bugün
@@ -752,7 +756,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 481 passed, 6 skipped
+uv run pytest                       # 501 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -770,7 +774,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 481 + 18 + 52 + 34 = 585 test.
+          repolardan ölçüldü: 501 + 21 + 52 + 34 = 608 test.
         </p>
       </div>
     </section>
