@@ -164,12 +164,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Bugünkü tablo",
         "s12_kicker": "Dördü de public, dördü de yeşil.",
         "s12_kpis": [
-            ("501", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
+            ("534", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
             ("21", "docket-sdk", "istemci sözleşmesi,\nikibağımlılık"),
             ("52", "docket-runner", "zorlama,\n%94 kapsam"),
             ("34", "docket-evalkit", "kanıt üretimi,\n%92 kapsam"),
         ],
-        "s12_line": "608 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
+        "s12_line": "641 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
         "geçiyor",
         "s12_mono": "Her repo tek komutla kuruluyor: uv sync && uv run pytest",
         "s13_title": "Dürüst sınırlar",
@@ -180,7 +180,7 @@ TEXT: dict[str, dict] = {
             "Merkle ağacı tüm satırlar üzerinden yeniden hesaplanıyor; milyonlarca satırda artımlı "
             "yapı gerekir.",
             "Bölge failover'ı mantıksal: veri replikasyonu ve çok bölgeli DB kapsam dışı.",
-            "PyPI'da dört paket var (evalkit 0.1.1, sdk/runner 0.1.2, server 0.4.0); npm paketi hâlâ "
+            "PyPI'da dört paket var (evalkit 0.1.1, sdk/runner 0.1.2, server 0.5.1); npm paketi hâlâ "
             "yayımlanmadı — org ve granular token senin elinde.",
             "MCP sunucusu kayıtlı ve iptal edilebilir; iptal edilmiş sunucu terfide düşer. Kapı "
             "terfide koşar: onaylıyken terfi etmiş sürüm iptalden sonra çalışmaya devam eder.",
@@ -328,12 +328,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Where we stand today",
         "s12_kicker": "All four are public, all four are green.",
         "s12_kpis": [
-            ("501", "docket-server", "control plane,\n6 skipped tests"),
+            ("534", "docket-server", "control plane,\n6 skipped tests"),
             ("21", "docket-sdk", "client contract,\ntwo dependencies"),
             ("52", "docket-runner", "enforcement,\n94% coverage"),
             ("34", "docket-evalkit", "evidence,\n92% coverage"),
         ],
-        "s12_line": "608 tests · four CI pipelines · the registry image builds and passes a smoke "
+        "s12_line": "641 tests · four CI pipelines · the registry image builds and passes a smoke "
         "test in Docker",
         "s12_mono": "Each repo installs with one command: uv sync && uv run pytest",
         "s13_title": "Honest limits",
@@ -345,7 +345,7 @@ TEXT: dict[str, dict] = {
             "structure.",
             "Region failover is logical: data replication and multi-region databases are out of "
             "scope.",
-            "PyPI has all four packages (evalkit 0.1.1, sdk/runner 0.1.2, server 0.4.0); the npm package "
+            "PyPI has all four packages (evalkit 0.1.1, sdk/runner 0.1.2, server 0.5.1); the npm package "
             "is still unpublished — the org and a granular token are yours to create.",
             "The MCP server is recorded and revocable, and a revoked one fails the gate at promotion. "
             "A gate runs at promotion: a version promoted under approval keeps running after revocation.",

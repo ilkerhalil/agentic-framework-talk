@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">608 test</span>
+        <span class="chip">641 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -182,7 +182,7 @@
       <p>
         <strong>Milisaniye cinsinden maliyeti:</strong> tek işçi ve aynı makinedeki Postgres ile
         ölçüldü — bir <code>resolve</code> tek çağıranda 27 ms medyan, <strong>p95 100 ms altında
-        ~75 istek/saniyeye</strong> kadar; on iki kapı kontrolü <strong>0,071 ms</strong>; şeffaflık
+        ~75 istek/saniyeye</strong> kadar; on iki kapı kontrolü <strong>0,070 ms</strong>; şeffaflık
         kökü yaprak başına <strong>22 µs</strong> (20.000 yaprakta 454 ms), çünkü her istekte baştan
         hesaplanıyor. Sayılar, makine ve üç ölçüm betiği:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -246,7 +246,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, on iki kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">501 test</div>
+          <div class="meta">534 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -618,7 +618,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>501 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>534 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>21</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, jurnal</td><td>52 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
@@ -716,25 +716,28 @@ success_rate delta -0.2500
         </li>
         <li>
           <strong>PyPI'da dört paket var.</strong> <code>docket-evalkit</code> <code>0.1.1</code>,
-          <code>docket-sdk</code> <code>0.1.2</code> (manifestte <code>skills</code>),
-          <code>docket-runner</code> <code>0.1.2</code>, <code>docket-server</code>
-          <code>0.4.0</code> — beceri kataloğu, iki yeni kapı kontrolü, 21 migration. Temiz bir
-          venv'de <code>pip install docket-server==0.4.0</code> + <code>docket init-db</code> +
-          <code>docket serve</code> çalışıyor; <code>PUT /v1/catalogs/skills/{name}</code> 200,
-          ad biçimi bozuksa 422 <code>invalid_skill_name</code>. Üretimde imaj hâlâ tercih edilir.
+          <code>docket-sdk</code> <code>0.1.2</code>, <code>docket-runner</code> <code>0.1.2</code>,
+          <code>docket-server</code> <code>0.5.1</code> — beceri kataloğu, federasyon
+          (<code>docket import-mcp</code>, içe alınan her satır <code>pending</code>), politika ihracı
+          (<code>…/versions/{semver}/policy?format=cedar|rego</code>), 22 migration. Temiz bir venv'de
+          <code>pip install docket-server==0.5.1</code> + <code>docket init-db</code> +
+          <code>docket serve</code> çalışıyor. Üretimde imaj hâlâ tercih edilir.
         </li>
         <li>
           <strong>npm paketi yayımlanmadı.</strong> TypeScript istemcisi
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, sunucu deposunda
-          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>608</code>'in
+          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>641</code>'in
           içinde değil, o sayı dört Python paketinin toplamı — ama npm'de yok:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> bugün 404 dönüyor. Yayın, hesap
           sahibinin org'unu ve granular token'ını gerektiriyor; o yüzden bugün
           <code>npm install</code> yerine repodan kurulur.
         </li>
         <li>
-          <strong>Politika motoru ayrı bir iş.</strong> MCP onayı katalogda duruyor; “kim, hangi
-          aracı, hangi saatte çağırabilir” sorusu henüz ayrı bir bileşen değil.
+          <strong>Politika ihracı var, politika motoru yok.</strong> docket manifesti Cedar ya da
+          Rego'ya çevirip veriyor (<code>GET /v1/agents/{tenant}/{name}/versions/{semver}/policy</code>,
+          <code>policy_hash</code> CI'da çivilenebilir), ama kararı <em>çalıştıran</em> bir
+          değerlendirici docket'in içinde değil. Bir gateway (ToolHive, agentgateway, Envoy+OPA) o
+          metni almazsa grant yine ağzıyla söz veren bir belge olarak kalır.
         </li>
       </ul>
     </section>
@@ -756,7 +759,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 501 passed, 6 skipped
+uv run pytest                       # 534 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -774,7 +777,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 501 + 21 + 52 + 34 = 608 test.
+          repolardan ölçüldü: 534 + 21 + 52 + 34 = 641 test.
         </p>
       </div>
     </section>

@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">608 tests</span>
+        <span class="chip">641 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -183,7 +183,7 @@
         <strong>What it costs in milliseconds:</strong> measured on one worker with Postgres on the
         same host — a <code>resolve</code> is 27 ms median at one caller and holds <strong>p95 under
         100 ms up to ~75 requests/second</strong>; the ten gate checks take
-        <strong>0.071 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
+        <strong>0.070 ms</strong>; the transparency root costs <strong>22 µs per leaf</strong>
         (454 ms at 20,000 leaves) because it is recomputed on every request. The numbers, the machine
         and the three scripts:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
@@ -247,7 +247,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Control plane. Manifests, twelve gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">501 tests</div>
+          <div class="meta">534 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -624,7 +624,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>501 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>534 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>Client contract, signing, grants</td><td>21</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Enforcement, MCP lock, journal</td><td>52 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
@@ -722,26 +722,30 @@ success_rate delta -0.2500
         </li>
         <li>
           <strong>All four packages are on PyPI.</strong> <code>docket-evalkit</code> at
-          <code>0.1.1</code>, <code>docket-sdk</code> at <code>0.1.2</code> (<code>skills</code> in
-          the manifest), <code>docket-runner</code> at <code>0.1.2</code>, <code>docket-server</code>
-          at <code>0.4.0</code> — the skill catalogue, two new gate checks, 21 migrations.
-          <code>pip install docket-server==0.4.0</code> followed by <code>docket init-db</code> and
-          <code>docket serve</code> works in a clean venv; <code>PUT /v1/catalogs/skills/{name}</code>
-          answers 200 and a malformed name gets 422 <code>invalid_skill_name</code>. The image is
-          still what you deploy.
+          <code>0.1.1</code>, <code>docket-sdk</code> at <code>0.1.2</code>, <code>docket-runner</code>
+          at <code>0.1.2</code>, <code>docket-server</code> at <code>0.5.0</code> — the skill
+          catalogue, federation (<code>docket import-mcp</code>, every imported row lands
+          <code>pending</code>), policy export
+          (<code>…/versions/{semver}/policy?format=cedar|rego</code>), 22 migrations.
+          <code>pip install docket-server==0.5.1</code> followed by <code>docket init-db</code> and
+          <code>docket serve</code> works in a clean venv. The image is still what you deploy.
         </li>
         <li>
           <strong>The npm package is unpublished.</strong> The TypeScript client
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, under <code>sdk/typescript</code> in
-          the server repo) passes its 13 tests — those are not inside the <code>608</code> above,
+          the server repo) passes its 13 tests — those are not inside the <code>641</code> above,
           which sums the four Python packages — but there is no package on npm:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> answers 404 today. Publishing needs
           the account owner's org and a granular token, so for now it installs from the repo rather
           than with <code>npm install</code>.
         </li>
         <li>
-          <strong>The policy engine is a separate job.</strong> MCP approval lives in the catalog;
-          “who may call which tool, when” is not yet its own component.
+          <strong>Policy export exists; a policy engine does not.</strong> docket renders the manifest
+          as Cedar or Rego
+          (<code>GET /v1/agents/{tenant}/{name}/versions/{semver}/policy</code>, with a
+          <code>policy_hash</code> you can pin in CI) — but nothing inside docket <em>evaluates</em> it.
+          Unless a gateway (ToolHive, agentgateway, Envoy+OPA) loads that text, the grant is still a
+          document that speaks for itself.
         </li>
       </ul>
     </section>
@@ -764,7 +768,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # the control plane
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 501 passed, 6 skipped
+uv run pytest                       # 532 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -782,7 +786,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 501 + 21 + 52 + 34 = 608.
+          repos: 534 + 21 + 52 + 34 = 641.
         </p>
       </div>
     </section>
