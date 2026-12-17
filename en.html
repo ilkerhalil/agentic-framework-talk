@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 packages</span>
-        <span class="chip">641 tests</span>
+        <span class="chip">666 tests</span>
         <span class="chip">8 gates</span>
         <span class="chip">4 green CI</span>
         <span class="chip">signed evidence</span>
@@ -247,7 +247,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Control plane. Manifests, twelve gates, catalogs, append-only audit ledger.</p>
-          <div class="meta">534 tests</div>
+          <div class="meta">559 tests</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -624,7 +624,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Package</th><th>Role</th><th>Tests</th><th>Dependencies</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>534 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Control plane, API, audit ledger</td><td>559 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>Client contract, signing, grants</td><td>21</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Enforcement, MCP lock, journal</td><td>52 · 94%</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regression gate</td><td>34 · 92%</td><td class="muted">sdk + httpx</td></tr>
@@ -733,7 +733,7 @@ success_rate delta -0.2500
         <li>
           <strong>The npm package is unpublished.</strong> The TypeScript client
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, under <code>sdk/typescript</code> in
-          the server repo) passes its 13 tests — those are not inside the <code>641</code> above,
+          the server repo) passes its 13 tests — those are not inside the <code>666</code> above,
           which sums the four Python packages — but there is no package on npm:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> answers 404 today. Publishing needs
           the account owner's org and a granular token, so for now it installs from the repo rather
@@ -786,7 +786,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Every output here came from a real run. Tree sizes and hashes belong to one run: re-run
           the script and the numbers change, the shape does not. Test totals were measured from the
-          repos: 534 + 21 + 52 + 34 = 641.
+          repos: 559 + 21 + 52 + 34 = 666.
         </p>
       </div>
     </section>

@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">641 test</span>
+        <span class="chip">666 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -246,7 +246,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, on iki kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">534 test</div>
+          <div class="meta">559 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -618,7 +618,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>534 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>559 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>21</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, jurnal</td><td>52 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
@@ -726,7 +726,7 @@ success_rate delta -0.2500
         <li>
           <strong>npm paketi yayımlanmadı.</strong> TypeScript istemcisi
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, sunucu deposunda
-          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>641</code>'in
+          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>666</code>'in
           içinde değil, o sayı dört Python paketinin toplamı — ama npm'de yok:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> bugün 404 dönüyor. Yayın, hesap
           sahibinin org'unu ve granular token'ını gerektiriyor; o yüzden bugün
@@ -759,7 +759,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 534 passed, 6 skipped
+uv run pytest                       # 559 passed, 6 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -777,7 +777,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 534 + 21 + 52 + 34 = 641 test.
+          repolardan ölçüldü: 559 + 21 + 52 + 34 = 666 test.
         </p>
       </div>
     </section>

@@ -164,12 +164,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Bugünkü tablo",
         "s12_kicker": "Dördü de public, dördü de yeşil.",
         "s12_kpis": [
-            ("534", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
+            ("559", "docket-server", "kontrol düzlemi,\n6 atlanan test"),
             ("21", "docket-sdk", "istemci sözleşmesi,\nikibağımlılık"),
             ("52", "docket-runner", "zorlama,\n%94 kapsam"),
             ("34", "docket-evalkit", "kanıt üretimi,\n%92 kapsam"),
         ],
-        "s12_line": "641 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
+        "s12_line": "666 test · dört CI hattı · registry imajı Docker'da derlenip duman testinden "
         "geçiyor",
         "s12_mono": "Her repo tek komutla kuruluyor: uv sync && uv run pytest",
         "s13_title": "Dürüst sınırlar",
@@ -328,12 +328,12 @@ TEXT: dict[str, dict] = {
         "s12_title": "Where we stand today",
         "s12_kicker": "All four are public, all four are green.",
         "s12_kpis": [
-            ("534", "docket-server", "control plane,\n6 skipped tests"),
+            ("559", "docket-server", "control plane,\n6 skipped tests"),
             ("21", "docket-sdk", "client contract,\ntwo dependencies"),
             ("52", "docket-runner", "enforcement,\n94% coverage"),
             ("34", "docket-evalkit", "evidence,\n92% coverage"),
         ],
-        "s12_line": "641 tests · four CI pipelines · the registry image builds and passes a smoke "
+        "s12_line": "666 tests · four CI pipelines · the registry image builds and passes a smoke "
         "test in Docker",
         "s12_mono": "Each repo installs with one command: uv sync && uv run pytest",
         "s13_title": "Honest limits",
