@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">821 test</span>
+        <span class="chip">839 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -246,7 +246,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, on üç kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">686 test</div>
+          <div class="meta">704 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -483,7 +483,7 @@ RESULT: FAIL</pre>
       <div class="code">
 <pre>kb.search CHANGED
 registry approves sha256:2db5826642ab…
-live schema hashes to  sha256:31fa4686614f…
+live schema hashes to  sha256:31fa4704614f…
 
 [FAIL] tool_drift: live schema for 'kb.search' does not match the approved hash;
        refusing to write the lock</pre>
@@ -505,9 +505,9 @@ live schema hashes to  sha256:31fa4686614f…
 
       <div class="code">
 <pre>$ curl -X POST $REGISTRY/v1/catalogs/tools/kb.search/observations \
-       -d '{"schema_hash":"sha256:31fa4686…","server":"kb-mcp","fingerprint":"stdio:python server.py"}'
+       -d '{"schema_hash":"sha256:31fa4704…","server":"kb-mcp","fingerprint":"stdio:python server.py"}'
 
-{"approved_hash":"sha256:2db58266…","observed_hash":"sha256:31fa4686…","drifted":true}
+{"approved_hash":"sha256:2db58266…","observed_hash":"sha256:31fa4704…","drifted":true}
   ↳ audit: tool.schema_drift  ·  webhook: tool.schema_drift  ·  katalog: drift: true</pre>
       </div>
 
@@ -618,7 +618,7 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>686 · %92 (+5 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>704 · %92 (+5 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>39</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, beceri paketi, jurnal</td><td>62 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
@@ -718,18 +718,19 @@ success_rate delta -0.2500
         <li>
           <strong>PyPI'da dört paket var.</strong> <code>docket-evalkit</code> <code>0.1.1</code>,
           <code>docket-sdk</code> <code>0.2.0</code>, <code>docket-runner</code> <code>0.1.3</code>,
-          <code>docket-server</code> <code>0.9.0</code> — beceri kataloğu, federasyon
+          <code>docket-server</code> <code>0.10.0</code> — beceri kataloğu, federasyon
           (<code>docket import-mcp</code>, içe alınan her satır <code>pending</code>), politika ihracı
           (<code>…/versions/{semver}/policy?format=cedar|rego</code> — AgentCore biçimi dahil) ve
           imzalı ihraç (<code>…/agent-manifest</code>, COSE_Sign1; dosyayı standart sahibinin
-          <code>manifest verify</code>'ı doğruluyor), 27 migration. Temiz bir venv'de
-          <code>pip install docket-server==0.9.0</code> + <code>docket init-db</code> +
+          <code>manifest verify</code>'ı doğruluyor), imzalı denetim arşivi (<code>docket
+          archive-audit</code> + <code>verify-archive</code>), 27 migration. Temiz bir venv'de
+          <code>pip install docket-server==0.10.0</code> + <code>docket init-db</code> +
           <code>docket serve</code> çalışıyor. Üretimde imaj hâlâ tercih edilir.
         </li>
         <li>
           <strong>npm paketi yayımlanmadı.</strong> TypeScript istemcisi
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, sunucu deposunda
-          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>821</code>'in
+          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>839</code>'in
           içinde değil, o sayı dört Python paketinin toplamı — ama npm'de yok:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> bugün 404 dönüyor. Yayın, hesap
           sahibinin org'unu ve granular token'ını gerektiriyor; o yüzden bugün
@@ -762,7 +763,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 686 passed, 5 skipped
+uv run pytest                       # 704 passed, 5 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -780,7 +781,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 686 + 22 + 62 + 34 = 821 test.
+          repolardan ölçüldü: 704 + 22 + 62 + 34 = 839 test.
         </p>
       </div>
     </section>
