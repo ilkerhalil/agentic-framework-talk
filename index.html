@@ -71,7 +71,7 @@
       </p>
       <div class="chips">
         <span class="chip">4 paket</span>
-        <span class="chip">787 test</span>
+        <span class="chip">821 test</span>
         <span class="chip">8 kapı</span>
         <span class="chip">4 yeşil CI</span>
         <span class="chip">imzalı kanıt</span>
@@ -183,8 +183,8 @@
         <strong>Milisaniye cinsinden maliyeti:</strong> tek işçi ve aynı makinedeki Postgres ile
         ölçüldü — bir <code>resolve</code> tek çağıranda 27 ms medyan, <strong>p95 100 ms altında
         ~75 istek/saniyeye</strong> kadar; on üç kapı kontrolü <strong>0,070 ms</strong>; şeffaflık
-        kökü yaprak başına <strong>22 µs</strong> (20.000 yaprakta 454 ms), çünkü her istekte baştan
-        hesaplanıyor. Sayılar, makine ve üç ölçüm betiği:
+        kökü 20.000 yaprakta <strong>5,5 ms</strong> (kalıcı düğümlerden O(log n); dahil etme kanıtı
+        8,0 ms, tutarlılık 7,2 ms — 0.7.2 öncesi 539,5 ms'di). Sayılar, makine ve üç ölçüm betiği:
         <a href="https://github.com/ilkerhalil/agent-registry/blob/main/docs/performance.md">docs/performance.md</a>.
       </p>
       <blockquote>
@@ -246,7 +246,7 @@
         <div class="card">
           <h4>docket-server</h4>
           <p>Kontrol düzlemi. Manifestler, on üç kapı, kataloglar, append-only denetim defteri.</p>
-          <div class="meta">669 test</div>
+          <div class="meta">686 test</div>
         </div>
         <div class="card">
           <h4>docket-sdk</h4>
@@ -618,8 +618,8 @@ success_rate delta -0.2500
       <table class="table">
         <thead><tr><th>Paket</th><th>Rol</th><th>Test</th><th>Bağımlılık</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>669 · %92 (+6 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
-          <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>22</td><td class="muted">pydantic · cryptography</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-server/">docket-server</a></td><td>Kontrol düzlemi, API, denetim defteri</td><td>686 · %92 (+5 skip)</td><td class="muted">fastapi · uvicorn · psycopg</td></tr>
+          <tr><td><a href="https://pypi.org/project/docket-sdk/">docket-sdk</a></td><td>İstemci sözleşmesi, imza, grant</td><td>39</td><td class="muted">pydantic · cryptography</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-runner/">docket-runner</a></td><td>Zorlama, MCP kilidi, beceri paketi, jurnal</td><td>62 · %94</td><td class="muted">sdk + httpx</td></tr>
           <tr><td><a href="https://pypi.org/project/docket-evalkit/">docket-evalkit</a></td><td>Dataset, harness, regresyon kapısı</td><td>34 · %92</td><td class="muted">sdk + httpx</td></tr>
         </tbody>
@@ -699,8 +699,9 @@ success_rate delta -0.2500
           log sunucusu ve gossip gerekir.
         </li>
         <li>
-          <strong>Merkle ağacı her istekte baştan kuruluyor.</strong> Bu doğru ama pahalı:
-          milyonlarca satırda artımlı yapı ve imzalı checkpoint'ler gerekir.
+          <strong>Merkle kökü kalıcı düğümlerle O(log n) (0.7.2'den beri);</strong> dışarıdan
+          bağımsız gözlemci yine yok. Milyonlarca satırda ilk kurulum tek seferliktir; imzalı
+          checkpoint ve gossip henüz yok.
         </li>
         <li>
           <strong>MCP sunucusunun kaydı kapıda zorlanıyor, süreçte değil.</strong> Transport, uç ve
@@ -716,19 +717,19 @@ success_rate delta -0.2500
         </li>
         <li>
           <strong>PyPI'da dört paket var.</strong> <code>docket-evalkit</code> <code>0.1.1</code>,
-          <code>docket-sdk</code> <code>0.1.5</code>, <code>docket-runner</code> <code>0.1.3</code>,
-          <code>docket-server</code> <code>0.8.0</code> — beceri kataloğu, federasyon
+          <code>docket-sdk</code> <code>0.2.0</code>, <code>docket-runner</code> <code>0.1.3</code>,
+          <code>docket-server</code> <code>0.9.0</code> — beceri kataloğu, federasyon
           (<code>docket import-mcp</code>, içe alınan her satır <code>pending</code>), politika ihracı
           (<code>…/versions/{semver}/policy?format=cedar|rego</code> — AgentCore biçimi dahil) ve
           imzalı ihraç (<code>…/agent-manifest</code>, COSE_Sign1; dosyayı standart sahibinin
-          <code>manifest verify</code>'ı doğruluyor), 26 migration. Temiz bir venv'de
-          <code>pip install docket-server==0.8.0</code> + <code>docket init-db</code> +
+          <code>manifest verify</code>'ı doğruluyor), 27 migration. Temiz bir venv'de
+          <code>pip install docket-server==0.9.0</code> + <code>docket init-db</code> +
           <code>docket serve</code> çalışıyor. Üretimde imaj hâlâ tercih edilir.
         </li>
         <li>
           <strong>npm paketi yayımlanmadı.</strong> TypeScript istemcisi
           (<code>@agent-registry/sdk</code> <code>0.1.0</code>, sunucu deposunda
-          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>787</code>'in
+          <code>sdk/typescript</code>) 13 testle geçiyor — o testler yukarıdaki <code>821</code>'in
           içinde değil, o sayı dört Python paketinin toplamı — ama npm'de yok:
           <code>registry.npmjs.org/@agent-registry%2Fsdk</code> bugün 404 dönüyor. Yayın, hesap
           sahibinin org'unu ve granular token'ını gerektiriyor; o yüzden bugün
@@ -761,7 +762,7 @@ docker compose up -d --build && curl -s 127.0.0.1:8100/healthz   # {"status":"ok
 # kontrol düzlemi
 cd ~/projects/agentic-framework
 uv sync
-uv run pytest                       # 669 passed, 6 skipped
+uv run pytest                       # 686 passed, 5 skipped
 uv run docket gate --manifest examples/claim-triage.manifest.yaml \
       --eval-result examples/claim-triage.eval.json
 
@@ -779,7 +780,7 @@ uv run docket-evalkit import-traces --journal examples/journal.jsonl \
         <p>
           Bu sayfadaki çıktılar gerçek çalıştırmalardan alındı. Ağaç boyutu ve hash'ler bir
           çalıştırmaya ait: betiği tekrar koştuğunda sayılar değişir, biçim aynı kalır. Sayılar
-          repolardan ölçüldü: 669 + 22 + 62 + 34 = 787 test.
+          repolardan ölçüldü: 686 + 22 + 62 + 34 = 821 test.
         </p>
       </div>
     </section>
